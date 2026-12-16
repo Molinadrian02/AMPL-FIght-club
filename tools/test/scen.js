@@ -1,0 +1,66 @@
+// Test scenarios for the headless harness (run.sh). Results go to out/result.json, pictures to out/*.png
+(async () => {
+  const post = (name, o) => fetch('/r', { method: 'POST', body: JSON.stringify(Object.assign({ name }, o)) });
+  const R = { errs: __errs };
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  try {
+    for (let i = 0; i < 400 && !(SCN instanceof TitleScene); i++) { tick(); await sleep(20); }
+    R.sprites = Object.keys(SPRITES).length; R.stages = Object.keys(STAGE_IMG).length; R.title = SCN instanceof TitleScene; // expect 15 and 4
+    render(); await post('title', { png: cv.toDataURL() });
+    go(new SelectScene('cpu')); for (let i = 0; i < 30; i++) tick(); render(); await post('select', { png: cv.toDataURL() });
+    const mode = decodeURIComponent(location.hash.slice(1));
+    if (mode.startsWith('atlas')) { // idle_1 next to every super_* / prop_* frame, at the same scale
+      const ids = mode.split('=')[1].split(','), c = document.createElement('canvas'); c.width = 1600; c.height = 240 * ids.length; const g = c.getContext('2d');
+      g.fillStyle = '#5a6a7a'; g.fillRect(0, 0, c.width, c.height); g.font = '12px sans-serif';
+      ids.forEach((id, r) => {
+        let x = 10; const base = 240 * r + 225;
+        const names = ['idle_1'].concat(Object.keys(SPRITES[id].meta.frames).filter(n => /^(super|prop)_/.test(n)));
+        for (const n of names) { const s = spriteFrame(CH[id], n), k = 2 / (s.hd || 1); g.drawImage(s.c, x, base - s.c.height * k, s.c.width * k, s.c.height * k); g.fillStyle = '#fff'; g.fillText(id + ' ' + n, x, 240 * r + 14); x += s.c.width * k + 20; }
+        g.fillStyle = 'rgba(255,255,255,.3)'; g.fillRect(0, base - 176, c.width, 1);
+      });
+      await post('atlas', { png: c.toDataURL() });
+    }
+    if (mode === 'supers') { // every super from the start of a round: it must K.O. and give the round to the attacker
+      const FW = 200, FH = 112, COLS = 10, sheet = document.createElement('canvas'); sheet.width = FW * COLS; sheet.height = FH * ROSTER.length; const sg = sheet.getContext('2d');
+      R.supers = {};
+      for (let r = 0; r < ROSTER.length; r++) {
+        const id = ROSTER[r], opp = ROSTER[(r + 1) % ROSTER.length];
+        go(new VersusScene({ mode: '2p', p1: id, p2: opp, stage: r % 4 })); const F = SCN.fight;
+        for (let i = 0; i < 900 && F.phase !== 'fight'; i++) tick();
+        F.p.meter = 100; F.startSuper(F.p);
+        let n = 0, t = 0;
+        for (; t < 1400 && F.wins[0] + F.wins[1] === 0; t++) { tick(); if (t % 30 === 0 && n < COLS) { render(); sg.drawImage(cv, n * FW, r * FH, FW, FH); n++; } }
+        R.supers[id] = { ok: F.wins[0] === 1 && F.wins[1] === 0, ticks: t, name: SUPERS[id] && SUPERS[id].name };
+      }
+      await post('supers', { png: sheet.toDataURL() });
+    }
+    if (mode === 'matches') { // CPU against CPU, items on: every match must reach the post-match menu
+      R.matches = {};
+      for (let r = 0; r < ROSTER.length; r++) {
+        const id = ROSTER[r], opp = ROSTER[(r + 5) % ROSTER.length];
+        GAME.items = true;
+        go(new VersusScene({ mode: 'cpu', p1: id, p2: opp, stage: r % 4 })); const F = SCN.fight;
+        F.p.ctrl = new AICtrl(F.p, aiForChar(id));
+        let t = 0, items = 0, seen = new Set(); for (; t < 60 * 60 * 12 && !SCN.post; t++) { tick(); for (const it of F.items || []) if (!seen.has(it)) { seen.add(it); items++; } }
+        R.matches[id + ' v ' + opp] = { wins: F.wins.slice(), post: !!SCN.post, min: +(t / 3600).toFixed(1), items };
+        if (r === 3) { render(); await post('match', { png: cv.toDataURL() }); }
+      }
+    }
+    if (mode === 'specials') { // both specials of everyone against a standing opponent: damage dealt
+      const FW = 200, FH = 112, COLS = 6, sheet = document.createElement('canvas'); sheet.width = FW * COLS * 2; sheet.height = FH * ROSTER.length; const sg = sheet.getContext('2d');
+      R.specials = {};
+      for (let r = 0; r < ROSTER.length; r++) for (const [k, mv] of [[0, 'special'], [1, 'special2']]) {
+        const id = ROSTER[r], opp = ROSTER[(r + 1) % ROSTER.length];
+        go(new VersusScene({ mode: '2p', p1: id, p2: opp, stage: 1 })); const F = SCN.fight;
+        for (let i = 0; i < 900 && F.phase !== 'fight'; i++) tick();
+        F.p.x = F.center - (SPECIALS[id][mv].dash ? 30 : 70); F.e.x = F.center + 70;
+        const hp = F.e.hp; F.p.doMove(mv); let n = 0;
+        for (let t = 0; t < 150; t++) { tick(); if (t % 12 === 4 && n < COLS) { render(); sg.drawImage(cv, (k * COLS + n) * FW, r * FH, FW, FH); n++; } }
+        R.specials[id + '.' + mv] = +(hp - F.e.hp).toFixed(1);
+      }
+      await post('specials', { png: sheet.toDataURL() });
+    }
+  } catch (e) { R.exc = String(e.stack || e); }
+  R.errs = __errs;
+  await post('result', { data: R });
+})();

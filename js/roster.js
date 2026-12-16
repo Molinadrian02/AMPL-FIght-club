@@ -185,6 +185,9 @@ function rosterProjDraw(pr, g, sx, sy) {
 function* superRunOver(S, a, v, d, o) {
   S.set(a, { pose: 'super_1|victory_2' }); S.say(a.x, -100, o.say, o.col);
   const [lo, hi] = S.bounds(), p = S.prop({ kind: o.kind, x: d > 0 ? lo - 120 : hi + 120, layer: 'back' });
+  if (o.frames) p.update = q => { q.kind = o.frames[(q.t >> 3) % o.frames.length]; };
+  const crew = o.crew && frameOf(a, 'prop_' + o.kind); // drawn with him at the wheel: he leaves, then drives in
+  if (crew) { yield* S.wait(30); S.poof(a.x); S.set(a, { hidden: true }); }
   if (o.rise) { p.y = 90; sfx('shock'); for (let i = 0; i < 40; i++) { p.y = 90 * (1 - easeOut(i / 40)); shake(2, 4); if (i % 4 === 0) S.F.dust(p.x + rnd(-30, 30), 3); yield; } }
   yield* S.wait(o.pause || 20); sfx('dash');
   let hit = false;
@@ -196,13 +199,21 @@ function* superRunOver(S, a, v, d, o) {
     if (hit && (p.x < lo - 200 || p.x > hi + 200)) break;
     yield;
   }
-  p.dead = true; yield* S.wait(10); a.ov = null;
+  p.dead = true; yield* S.wait(10); if (crew) S.poof(a.x); a.ov = null;
 }
 // something falls from the sky on the victim
 function* superDrop(S, a, v, d, o) {
   S.set(a, { pose: 'super_1|special_3' }); S.say(a.x, -100, o.say, o.col); yield* S.wait(30);
-  const p = S.prop({ kind: o.kind, x: v.x, y: -300, g: .45 }); sfx('whoosh');
-  yield* S.until(() => p.y >= -70, 120);
+  const held = o.held && frameOf(a, 'super_1'); // sheet F draws it over his head: he throws it instead
+  let p;
+  if (held) { // a lob from his hands onto the victim's head
+    const T = 34, top = held.top.y + 24;
+    S.set(a, { pose: 'victory_2|special_2' });
+    p = S.prop({ kind: o.kind, x: a.x + d * 6, y: top, vx: (v.x - a.x - d * 6) / T, vy: (-70 - top) / T - .45 * T / 2, g: .45 });
+  } else p = S.prop({ kind: o.kind, x: v.x, y: -300, g: .45 });
+  sfx('whoosh');
+  yield* S.until(() => p.y >= -70 && p.vy > 0, 120);
+  p.vx = 0;
   S.boom(v.x, -40, true); shake(12, 26); flash(3, '#ffffff');
   S.finish(d * 3, -7);
   p.update = q => { if (q.y >= 0) { q.y = 0; q.vy = 0; q.g = 0; } };
@@ -220,12 +231,12 @@ addSuper('jaime', '¡DOCKER!', (S, a, v, d) => superDrop(S, a, v, d, { kind: 'co
 addSuper('borja', '¡SILLAZO!', (S, a, v, d) => superRunOver(S, a, v, d, { kind: 'chair', say: '¡SILLA!', speed: 9 }));
 // Mario: opens a laptop and fires cryptocoins
 addSuper('mario', '¡CRIPTOLLUVIA!', function* (S, a, v, d) {
-  const lap = S.prop({ kind: 'laptop', x: a.x + d * 16, y: -2 });
+  const lap = S.prop({ kind: 'laptop', x: a.x + d * 16, y: -2, hidden: !!frameOf(a, 'super_1') }); // in his hands in sheet F
   S.set(a, { pose: 'super_1|crouch' }); S.say(a.x, -90, 'TO THE MOON', '#f4c020'); yield* S.wait(40);
   S.set(a, { pose: 'super_2|special_3' });
   let hits = 0; const N = 14, T = 22;
   for (let i = 0; i < N; i++) {
-    const x0 = lap.x, y0 = -20, tx = v.x + rnd(-6, 6), ty = S.chest(v) + rnd(-16, 16);
+    const x0 = lap.hidden ? a.x + d * 24 : lap.x, y0 = lap.hidden ? -50 : -20, tx = v.x + rnd(-6, 6), ty = S.chest(v) + rnd(-16, 16);
     const c = S.prop({ kind: 'coin', x: x0, y: y0, vx: (tx - x0) / T, vy: (ty - y0) / T });
     c.update = q => { if (q.t < T) return; q.dead = true; hits++; S.F.spark(q.x, q.y, 'hit'); sfx('hitL'); if (hits === 1) S.set(v, { pose: 'hit|idle_1', jitter: 1 }); };
     sfx('blip', 700 + i * 30); yield* S.wait(4);
@@ -243,7 +254,7 @@ addSuper('beatriz', '¡PLANTA CARNÍVORA!', function* (S, a, v, d) {
   pipe.open = 0; for (let i = 0; i < 20; i++) { pipe.plant = i / 20; yield; }
   for (let i = 0; i < 3; i++) { pipe.open = 1; yield* S.wait(10); pipe.open = 0; sfx('hitL'); yield* S.wait(6); }
   pipe.lunge = 1; S.boom(v.x, -50, true); S.finish(d * 8, -9);
-  yield* S.wait(40); for (let i = 0; i < 30; i++) { pipe.y = 60 * easeIn(i / 30); yield; }
+  S.set(a, { pose: 'super_2|victory_2' }); yield* S.wait(40); for (let i = 0; i < 30; i++) { pipe.y = 60 * easeIn(i / 30); yield; }
   pipe.dead = true; a.ov = null;
 });
 // Arsany: the Sphinx rises out of the ground and runs the opponent over
@@ -264,7 +275,7 @@ addSuper('mido', '¡PISOTÓN GIGANTE!', function* (S, a, v, d) {
   a.ov = null;
 });
 // Arturo: summons a robot dog that runs at the opponent
-addSuper('arturo', '¡PERRO ROBOT!', (S, a, v, d) => superRunOver(S, a, v, d, { kind: 'robodog', say: '¡A POR ÉL!', speed: 8, col: '#60c0ff' }));
+addSuper('arturo', '¡PERRO ROBOT!', (S, a, v, d) => superRunOver(S, a, v, d, { kind: 'robodog', frames: ['robodog', 'robodog_2'], say: '¡A POR ÉL!', speed: 8, col: '#60c0ff' }));
 // Alejandro: Freddy the animatronic bear walks in and jumpscares the opponent
 addSuper('al', '¡JUMPSCARE!', function* (S, a, v, d) {
   S.set(a, { pose: 'super_1|victory_2' }); S.say(a.x, -100, '5 NOCHES...', '#c8a060');
@@ -274,7 +285,7 @@ addSuper('al', '¡JUMPSCARE!', function* (S, a, v, d) {
   fr.scare = 1; sfx('shout'); flash(8, '#000000'); shake(14, 30); S.say(v.x, -110, '¡AAAAH!', '#ff3030');
   S.set(v, { pose: 'hit|idle_1', jitter: 3 }); yield* S.wait(30);
   S.boom(v.x, -40, true); S.finish(d * 8, -9);
-  yield* S.wait(30); for (let i = 1; i <= 20; i++) { fr.alpha = 1 - i / 20; yield; }
+  S.set(a, { pose: 'super_2|victory_2' }); yield* S.wait(30); for (let i = 1; i <= 20; i++) { fr.alpha = 1 - i / 20; yield; }
   fr.dead = true; a.ov = null;
 });
 // Max: plugs two cables into the opponent and electrocutes them
@@ -285,13 +296,13 @@ addSuper('max', '¡ELECTROCUCIÓN!', function* (S, a, v, d) {
   c.live = 1; S.set(v, { pose: 'hit|idle_1', jitter: 3, tint: ['#fff060', .55] });
   for (let i = 0; i < 70; i++) { if (i % 6 === 0) { sfx('shock'); flash(1, '#fff8a0'); } if (i % 3 === 0) S.F.spark(v.x + rnd(-10, 10), S.chest(v) + rnd(-20, 20), 'hit'); yield; }
   c.dead = true; S.boom(v.x, S.chest(v), true); S.finish(d * 6, -8);
-  yield* S.wait(30); a.ov = null;
+  S.set(a, { pose: 'super_2|victory_2' }); yield* S.wait(30); a.ov = null;
 });
 // Nando: his BMW X7 runs the opponent over
-addSuper('nando', '¡BMW X7!', (S, a, v, d) => superRunOver(S, a, v, d, { kind: 'bmw', say: '¡PASO, QUE LLEGO TARDE!', speed: 14 }));
+addSuper('nando', '¡BMW X7!', (S, a, v, d) => superRunOver(S, a, v, d, { kind: 'bmw', crew: true, say: '¡PASO, QUE LLEGO TARDE!', speed: 14 }));
 // Esther: drinks a matcha, then a laser beam disintegrates the opponent
 addSuper('esther', '¡MATCHA LÁSER!', function* (S, a, v, d) {
-  const cup = S.prop({ kind: 'matcha', x: a.x + d * 10, y: -58 });
+  const cup = S.prop({ kind: 'matcha', x: a.x + d * 10, y: -58, hidden: !!frameOf(a, 'super_1') }); // in her hand in sheet F
   S.set(a, { pose: 'super_1|victory_2' }); S.say(a.x, -100, '*SORBO*', '#9ad070'); yield* S.wait(50);
   cup.dead = true; flash(3, '#c0ff90');
   S.set(a, { pose: 'super_2|special_3' });
@@ -319,7 +330,7 @@ addSuper('abdulla', '¡SUJÉTAMELO!', function* (S, a, v, d) {
   }
   S.set(a, { pose: 'super_1|strong_2' }); S.poof(ally.x); ally.dead = true;
   S.boom(v.x, S.chest(v), true); S.finish(d * 9, -9);
-  yield* S.wait(30); a.ov = null;
+  yield* S.wait(16); S.set(a, { pose: 'super_2|victory_2' }); yield* S.wait(30); a.ov = null;
 });
 // Dani: a giant rubber duck comes in and pecks the opponent
 addSuper('dani', '¡MICROPATO!', function* (S, a, v, d) {
@@ -327,16 +338,18 @@ addSuper('dani', '¡MICROPATO!', function* (S, a, v, d) {
   const [lo, hi] = S.bounds(), duck = S.prop({ kind: 'duck', x: d > 0 ? hi + 90 : lo - 90, f: -d });
   for (let i = 0; i < 300 && d * (duck.x - (v.x + d * 50)) > 0; i++) { duck.x -= d * 3; duck.y = -Math.abs(Math.sin(i * .25)) * 4; yield; }
   duck.y = 0;
-  for (let i = 0; i < 4; i++) { duck.peck = 1; S.boom(v.x, -60, false); sfx('meow'); S.set(v, { pose: 'hit|idle_1', jitter: 2 }); yield* S.wait(8); duck.peck = 0; yield* S.wait(8); }
-  duck.peck = 1; S.boom(v.x, -50, true); S.finish(d * 9, -9.5);
+  for (let i = 0; i < 4; i++) { duck.peck = 1; duck.kind = 'duck_2'; S.boom(v.x, -60, false); sfx('meow'); S.set(v, { pose: 'hit|idle_1', jitter: 2 }); yield* S.wait(8); duck.peck = 0; duck.kind = 'duck'; yield* S.wait(8); }
+  duck.peck = 1; duck.kind = 'duck_2'; S.boom(v.x, -50, true); S.finish(d * 9, -9.5);
   yield* S.wait(30); for (let i = 1; i <= 20; i++) { duck.alpha = 1 - i / 20; yield; }
   duck.dead = true; a.ov = null;
 });
 // Adri: throws a huge cake
-addSuper('adri', '¡TARTAZO!', (S, a, v, d) => superDrop(S, a, v, d, { kind: 'cake', say: '¡FELIZ CUMPLE!', col: '#ff8ac8' }));
+addSuper('adri', '¡TARTAZO!', (S, a, v, d) => superDrop(S, a, v, d, { kind: 'cake', say: '¡FELIZ CUMPLE!', col: '#ff8ac8', held: true }));
 
 // ---------- code-drawn super props (pen(g, f): x forward, y up = negative, anchor at the feet) ----------
 Object.assign(PROP_CENTRED, { coin: 1, matcha: 1 });
+// sizes of the sheet F props in game units (['w' | 'h', n] = resized to that width / height); missing ones are code-drawn
+Object.assign(PROP_SIZE, { container: ['w', 120], chair: ['h', 62], sphinx: ['w', 170], robodog: ['h', 50], robodog_2: ['h', 50], bmw: ['w', 240], duck: ['h', 120], duck_2: ['h', 97], cake: ['w', 70] });
 Object.assign(PROP_DRAW, {
   container(g, f) { // a blue Docker shipping container
     const P = pen(g, f);
@@ -418,3 +431,101 @@ Object.assign(PROP_DRAW, {
     const [s] = superFrame({ def }, 'block|idle_1'); drawSprEx(g, s, 0, 0, f, {});
   },
 });
+
+// ---------- floor items: one per friend, thrown into the arena by that friend from the crowd (items.js) ----------
+// kind: throw (□ throws it) | floor (□ puts it down and it goes for the opponent) | trap (□ puts it down) | power (works
+// when picked up). fx: the effect of a clean hit (ITEM_FX); pop: the text shown then
+Object.assign(ITEMS, {
+  portatil: { owner: 'jaime', name: 'PORTÁTIL CON VPN', kind: 'throw', obj: 'laptop', dmg: 9, fx: 'hacked', pop: '¡VPN CAÍDA!' },
+  voley: { owner: 'borja', name: 'BALÓN DE VÓLEY', kind: 'throw', ball: 'volley', d: 16, dmg: 7, bounce: 1 },
+  mancuerna: { owner: 'mario', name: 'MANCUERNA', kind: 'throw', obj: 'dumbbell', dmg: 13, kd: 1, heavy: 1 },
+  calcetines: { owner: 'beatriz', name: 'CALCETINES LOCOS', kind: 'throw', obj: 'socks', dmg: 4, fx: 'tied', pop: '¡QUÉ CANTE!' },
+  cafe: { owner: 'arsany', name: 'CAFÉ DERRAMADO', kind: 'trap', obj: 'spill', dmg: 5 },
+  bocadillo: { owner: 'mido', name: 'BOCADILLO', kind: 'power', obj: 'sandwich', heal: 25 },
+  sable: { owner: 'arturo', name: 'SABLE LÁSER', kind: 'throw', obj: 'saber', dmg: 12, kd: 1 },
+  altavoz: { owner: 'al', name: 'ALTAVOZ AC/DC', kind: 'throw', obj: 'speaker', dmg: 6, fx: 'stuck', pop: '¡A TODO VOLUMEN!' },
+  casco: { owner: 'max', name: 'CASCO DE F1', kind: 'power', obj: 'helmet', fx: 'armor', pop: '¡MODO CARRERA!' },
+  panal: { owner: 'nando', name: 'PAÑAL SUCIO', kind: 'trap', obj: 'nappy', dmg: 5 },
+  hacienda: { owner: 'esther', name: 'CARTA DE HACIENDA', kind: 'throw', obj: 'letter', dmg: 12, kd: 1, pop: '¡HACIENDA SOMOS TODOS!' },
+  minidron: { owner: 'abdulla', name: 'MINIDRON', kind: 'floor', obj: 'minidrone', dmg: 9, kd: 1 },
+  herramientas: { owner: 'dani', name: 'CAJA DE HERRAMIENTAS', kind: 'throw', obj: 'toolbox', dmg: 13, kd: 1, heavy: 1 },
+  tarta: { owner: 'adri', name: 'TROZO DE TARTA', kind: 'throw', obj: 'cakeslice', dmg: 5, fx: 'slow', pop: '¡PRINGADO!' },
+});
+// their code-drawn stand-ins (standIn(w, h, colour of the cell at x, y)), until an objects sheet draws them
+const inEll = (x, y, cx, cy, rx, ry) => ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1;
+Object.assign(OBJ_STANDIN, {
+  socks: () => standIn(16, 14, (x, y) => { // two striped green and pink socks
+    for (const [x0, col] of [[1, '#40d060'], [8, '#ff6ab0']]) {
+      if ((x >= x0 && x <= x0 + 4 && y >= .5 && y <= 10) || (x >= x0 && x <= x0 + 7 && y > 9 && y <= 13.5)) return Math.floor(y) % 3 === 0 ? '#f4f4f0' : col;
+    }
+    return null;
+  }),
+  spill: () => standIn(22, 6, (x, y) => inEll(x, y, 11, 3.4, 10.5, 2.5) ? (inEll(x, y, 8, 2.6, 3, 1) ? '#c8925a' : '#5a3216') : null),
+  sandwich: () => standIn(20, 10, (x, y) => { // a long bocadillo, with ham and lettuce peeking out
+    if (!inEll(x, y, 10, 5, 9.6, 4.6)) return null;
+    if (y > 4.2 && y < 5.6) return x % 4 < 2 ? '#e86a7a' : '#60c040';
+    return y < 2 ? '#f0c070' : y > 8.4 ? '#a06a2a' : '#d89a48';
+  }),
+  saber: () => standIn(26, 6, (x, y) => { // a toy lightsaber: black and silver hilt, glowing blade
+    if (x < 7 && y >= 1.5 && y <= 4.5) return x % 2 < 1 ? '#c8ccd6' : '#2a2a30';
+    if (x >= 7 && x <= 25.5 && y >= 2 && y <= 4) return y > 2.6 && y < 3.4 ? '#ffffff' : '#40a0ff';
+    return null;
+  }),
+  speaker: () => standIn(14, 18, (x, y) => { // a black speaker with two cones and a red AC/DC-style bolt
+    if (x < .4 || x > 13.6 || y < .4 || y > 17.6) return null;
+    if (inEll(x, y, 7, 11.5, 4.6, 4.6)) return inEll(x, y, 7, 11.5, 1.6, 1.6) ? '#6a6a74' : '#2a2a32';
+    if (inEll(x, y, 7, 4.4, 2.4, 2.4)) return '#3a3a44';
+    return x > 11 && y > 1.5 && y < 4 ? '#e82020' : '#141418';
+  }),
+  helmet: () => standIn(18, 14, (x, y) => { // a red F1 helmet with a dark visor
+    if (!inEll(x, y, 9, 8, 8.6, 7.4) || y > 13.4) return null;
+    if (y > 5 && y < 8.6 && x > 9) return '#1a2030';
+    return y < 3 ? '#ff5a5a' : y > 11 ? '#8a1010' : x < 4 && y > 8 ? '#f4f4f0' : '#d81e1e';
+  }),
+  nappy: () => standIn(16, 12, (x, y) => { // a used nappy
+    if (y < 1 || y > 11.5 || x < .5 || x > 15.5 || (y > 6 && Math.abs(x - 8) > 7.5 - (y - 6))) return null;
+    if (inEll(x, y, 8, 6, 3, 2)) return '#8a6a2a';
+    return y < 2.6 ? '#c8e0f0' : '#f4f4ee';
+  }),
+  letter: () => standIn(18, 12, (x, y) => { // an official envelope with a red stamp
+    if (x < .4 || x > 17.6 || y < .4 || y > 11.6) return null;
+    if (Math.abs(y - (x < 9 ? x * .6 : (18 - x) * .6)) < .5 && y < 6) return '#b8b0a0';
+    if (x > 12 && x < 16 && y > 7 && y < 10.6) return '#c81e2a';
+    return '#f2ead8';
+  }),
+  minidrone: () => standIn(22, 8, (x, y) => { // a small quadcopter
+    if (y < 1.2 && ((x > 1 && x < 6) || (x > 16 && x < 21))) return '#c8ccd6';
+    if (y >= 1.2 && y < 3 && (Math.abs(x - 3.5) < 1 || Math.abs(x - 18.5) < 1)) return '#3a3a44';
+    if (y >= 2.6 && y < 7 && x > 3 && x < 19) return y > 5.6 ? '#141418' : x > 10 && x < 12 && y > 4 ? '#ff3030' : '#2a2a34';
+    return null;
+  }),
+  toolbox: () => standIn(20, 13, (x, y) => { // a red metal toolbox with a handle
+    if (y < 3.4) return (x > 6 && x < 14 && (y < 1.2 || x < 7.2 || x > 12.8)) ? '#3a3a44' : null;
+    if (x < .4 || x > 19.6 || y > 12.6) return null;
+    return y < 4.6 ? '#ff5a4a' : Math.abs(y - 7) < .6 ? '#8a1a14' : y > 11.6 ? '#8a1a14' : '#d8302a';
+  }),
+  cakeslice: () => standIn(16, 12, (x, y) => { // a slice of pink and white cake with a strawberry
+    if (inEll(x, y, 11, 2, 2, 2)) return '#e81e3a';
+    if (y < 3 || y > 11.6 || x < .4 || x > 15.6 || x < (11.6 - y) * 1.3 - 1) return null;
+    return y < 5 ? '#fff4f8' : Math.abs(y - 8) < .8 ? '#ff8ab8' : '#f8e0c0';
+  }),
+});
+
+// ---------- sidekicks: Arturo's R2-D2 always rolls along behind him (code-drawn; ChatGPT won't draw it) ----------
+const COMPANION = { arturo: 'r2' };
+function drawCompanion(f, g, camX) {
+  if (COMPANION[f.kind] !== 'r2' || f.state === 'caught') return;
+  const want = f.x - f.facing * 24 * f.s;
+  if (f.r2x == null || Math.abs(f.r2x - want) > 160) f.r2x = want;
+  const T = FIGHT_REF ? FIGHT_REF.tick : 0, mv = want - f.r2x; f.r2x += clamp(mv * .12, -4, 4);
+  const firing = f.state === 'attack' && f.move && f.move.spawn && /^laser/.test(f.move.spawn.type);
+  const x = Math.round(f.r2x - camX), y = GROUND, P = pen(g, f.facing), bob = Math.abs(mv) > 1 && T % 8 < 4 ? 1 : 0;
+  g.save(); g.translate(x, y - bob);
+  shadow(g, 0, bob, 16, .3);
+  P.o(-6, -16, 12, 13, '#e8ecf4'); P.r(-5, -13, 3, 7, '#2a5ad8'); P.r(1, -12, 4, 2, '#2a5ad8'); P.r(1, -8, 4, 2, '#9aa0ac');   // body
+  P.p([[-6, -16], [-5, -20], [-2, -22], [2, -22], [5, -20], [6, -16]], '#c8ccd6'); P.r(-4, -21, 8, 1, '#eef0f6');                    // dome
+  P.r(1, -19, 2, 2, T % 30 < 15 ? '#ff3030' : '#3a3a44'); P.r(-3, -18, 2, 1, '#2a5ad8');
+  P.o(-9, -14, 3, 14, '#c8ccd6'); P.o(6, -14, 3, 14, '#c8ccd6'); P.r(-10, -2, 5, 2, '#6a707c'); P.r(5, -2, 5, 2, '#6a707c');     // legs
+  if (firing && T % 4 < 2) P.c(4, -19, 5, '#ff6060');
+  g.restore();
+}

@@ -50,7 +50,9 @@ const SPRITE_CONFIG = {
       { src: 'images/sprites/borja/sheet_B.png', match: ['walk_back_1', 'walk_fwd_1'], poses: ['walk_back_1', 'walk_back_2', 'walk_back_3', 'walk_back_4', 'walk_back_5', 'walk_back_6', 'crouch', 'jump_1', 'jump_2', 'jump_3'] },
       { src: 'images/sprites/borja/sheet_C.png', match: ['punch_1', 'idle_1'], poses: ['punch_1', 'punch_2', 'strong_1', 'strong_2', 'kick_1', 'kick_2', 'crouch_punch', 'sweep_1', 'sweep_2', 'jump_kick', 'jump_punch', 'crouch_block'] },
       { src: 'images/sprites/borja/sheet_D.png', match: ['victory_2', 'idle_1'], matchBy: 'head', poses: ['crouch_hit', 'knockdown_1', 'knockdown_2', 'getup_1', 'getup_2', 'victory_2', 'special_1', 'special_2', 'special_3'] },
-      { src: 'images/sprites/borja/sheet_E.png', match: ['stance', 'idle_1'], poses: ['face_front', 'block', 'hit', 'ko', 'victory_1', 'stance'] }],
+      { src: 'images/sprites/borja/sheet_E.png', match: ['stance', 'idle_1'], poses: ['face_front', 'block', 'hit', 'ko', 'victory_1', 'stance'] },
+      // super (docs/roster2-prompts.md, sheet F); skipped until the file exists
+      { src: 'images/sprites/borja/sheet_F.png', props: true, palette: 'F', matchBy: 'headTop', match: ['super_1', 'idle_1'], poses: ['super_1', 'prop_chair'] }],
     portraits: FACES,
   },
   jaime: {
@@ -59,7 +61,9 @@ const SPRITE_CONFIG = {
       { src: 'images/sprites/jaime/sheet_B.png', match: ['walk_back_1', 'walk_fwd_1'], poses: ['walk_back_1', 'walk_back_2', 'walk_back_3', 'walk_back_4', 'walk_back_5', 'walk_back_6', 'crouch', 'jump_1', 'jump_2', 'jump_3'] },
       { src: 'images/sprites/jaime/sheet_C.png', match: ['punch_1', 'idle_1'], poses: ['punch_1', 'punch_2', 'strong_1', 'strong_2', 'kick_1', 'kick_2', 'crouch_punch', 'sweep_1', 'sweep_2', 'jump_kick', 'jump_punch', 'crouch_block'] },
       { src: 'images/sprites/jaime/sheet_D.png', match: ['victory_2', 'idle_1'], matchBy: 'head', poses: ['crouch_hit', 'knockdown_1', 'knockdown_2', 'getup_1', 'getup_2', 'victory_2', 'special_1', 'special_2', 'special_3'] },
-      { src: 'images/sprites/jaime/sheet_E.png', match: ['stance', 'idle_1'], poses: ['face_front', 'block', 'hit', 'ko', 'victory_1', 'stance'] }],
+      { src: 'images/sprites/jaime/sheet_E.png', match: ['stance', 'idle_1'], poses: ['face_front', 'block', 'hit', 'ko', 'victory_1', 'stance'] },
+      // super (docs/roster2-prompts.md, sheet F); skipped until the file exists
+      { src: 'images/sprites/jaime/sheet_F.png', props: true, palette: 'F', grid: 5.5, poses: ['super_1', 'prop_container'] }],
     portraits: FACES,
   },
   mario: {
@@ -68,7 +72,9 @@ const SPRITE_CONFIG = {
       { src: 'images/sprites/mario/sheet_B.png', match: ['walk_back_1', 'walk_fwd_1'], poses: ['walk_back_1', 'walk_back_2', 'walk_back_3', 'walk_back_4', 'walk_back_5', 'walk_back_6', 'crouch', 'jump_1', 'jump_2', 'jump_3'] },
       { src: 'images/sprites/mario/sheet_C.png', match: ['punch_1', 'idle_1'], poses: ['punch_1', 'punch_2', 'strong_1', 'strong_2', 'kick_1', 'kick_2', 'crouch_punch', 'sweep_1', 'sweep_2', 'jump_kick', 'jump_punch', 'crouch_block'] },
       { src: 'images/sprites/mario/sheet_D.png', match: ['special_3', 'idle_1'], poses: ['crouch_hit', 'knockdown_1', 'knockdown_2', 'getup_1', 'getup_2', 'victory_2', 'special_1', 'special_2', 'special_3'] },
-      { src: 'images/sprites/mario/sheet_E.png', match: ['stance', 'idle_1'], poses: ['face_front', 'block', 'hit', 'ko', 'victory_1', 'stance'] }],
+      { src: 'images/sprites/mario/sheet_E.png', match: ['stance', 'idle_1'], poses: ['face_front', 'block', 'hit', 'ko', 'victory_1', 'stance'] },
+      // super (docs/roster2-prompts.md, sheet F); skipped until the file exists
+      { src: 'images/sprites/mario/sheet_F.png', props: true, palette: 'F', matchBy: 'headTop', match: ['super_1', 'idle_1'], poses: ['super_1', 'super_2'] }],
     portraits: FACES,
   },
   beatriz: {
@@ -77,7 +83,9 @@ const SPRITE_CONFIG = {
       { src: 'images/sprites/beatriz/sheet_B.png', match: ['walk_back_1', 'walk_fwd_1'], poses: ['walk_back_1', 'walk_back_2', 'walk_back_3', 'walk_back_4', 'walk_back_5', 'walk_back_6', 'crouch', 'jump_1', 'jump_2', 'jump_3'] },
       { src: 'images/sprites/beatriz/sheet_C.png', match: ['punch_1', 'idle_1'], poses: ['punch_1', 'punch_2', 'strong_1', 'strong_2', 'kick_1', 'kick_2', 'crouch_punch', 'sweep_1', 'sweep_2', 'jump_kick', 'jump_punch', 'crouch_block'] },
       { src: 'images/sprites/beatriz/sheet_D.png', match: ['special_3', 'idle_1'], poses: ['crouch_hit', 'knockdown_1', 'knockdown_2', 'getup_1', 'getup_2', 'victory_2', 'special_1', 'special_2', 'special_3'] },
-      { src: 'images/sprites/beatriz/sheet_E.png', match: ['stance', 'idle_1'], poses: ['face_front', 'block', 'hit', 'ko', 'victory_1', 'stance'] }],
+      { src: 'images/sprites/beatriz/sheet_E.png', match: ['stance', 'idle_1'], poses: ['face_front', 'block', 'hit', 'ko', 'victory_1', 'stance'] },
+      // super (docs/roster2-prompts.md, sheet F); skipped until the file exists
+      { src: 'images/sprites/beatriz/sheet_F.png', props: true, palette: 'F', matchBy: 'headTop', match: ['super_1', 'idle_1'], poses: ['super_1', 'super_2'] }],
     portraits: FACES,
   },
   arsany: {
@@ -86,7 +94,9 @@ const SPRITE_CONFIG = {
       { src: 'images/sprites/arsany/sheet_B.png', match: ['walk_back_1', 'walk_fwd_1'], poses: ['walk_back_1', 'walk_back_2', 'walk_back_3', 'walk_back_4', 'walk_back_5', 'walk_back_6', 'crouch', 'jump_1', 'jump_2', 'jump_3'] },
       { src: 'images/sprites/arsany/sheet_C.png', match: ['punch_1', 'idle_1'], poses: ['punch_1', 'punch_2', 'strong_1', 'strong_2', 'kick_1', 'kick_2', 'crouch_punch', 'sweep_1', 'sweep_2', 'jump_kick', 'jump_punch', 'crouch_block'] },
       { src: 'images/sprites/arsany/sheet_D.png', match: ['special_3', 'idle_1'], poses: ['crouch_hit', 'knockdown_1', 'knockdown_2', 'getup_1', 'getup_2', 'victory_2', 'special_1', 'special_2', 'special_3'] },
-      { src: 'images/sprites/arsany/sheet_E.png', match: ['stance', 'idle_1'], poses: ['face_front', 'block', 'hit', 'skip', 'victory_1', 'stance'] }],
+      { src: 'images/sprites/arsany/sheet_E.png', match: ['stance', 'idle_1'], poses: ['face_front', 'block', 'hit', 'skip', 'victory_1', 'stance'] },
+      // super (docs/roster2-prompts.md, sheet F); skipped until the file exists
+      { src: 'images/sprites/arsany/sheet_F.png', props: true, palette: 'F', matchBy: 'headTop', match: ['super_1', 'idle_1'], poses: ['super_1', 'prop_sphinx'] }],
     portraits: FACES,
     alias: { ko: 'knockdown_2' }, // his sheet E K.O. is cut off by the image edge
   },
@@ -96,7 +106,9 @@ const SPRITE_CONFIG = {
       { src: 'images/sprites/mido/sheet_B.png', match: ['walk_back_1', 'walk_fwd_1'], poses: ['walk_back_1', 'walk_back_2', 'walk_back_3', 'walk_back_4', 'walk_back_5', 'walk_back_6', 'crouch', 'jump_1', 'jump_2', 'jump_3'] },
       { src: 'images/sprites/mido/sheet_C.png', match: ['punch_1', 'idle_1'], poses: ['punch_1', 'punch_2', 'strong_1', 'strong_2', 'kick_1', 'kick_2', 'crouch_punch', 'sweep_1', 'sweep_2', 'jump_kick', 'jump_punch', 'crouch_block'] },
       { src: 'images/sprites/mido/sheet_D.png', match: ['special_3', 'idle_1'], poses: ['crouch_hit', 'knockdown_1', 'knockdown_2', 'getup_1', 'getup_2', 'victory_2', 'special_1', 'special_2', 'special_3'] },
-      { src: 'images/sprites/mido/sheet_E.png', match: ['stance', 'idle_1'], poses: ['face_front', 'block', 'hit', 'skip', 'victory_1', 'stance'] }],
+      { src: 'images/sprites/mido/sheet_E.png', match: ['stance', 'idle_1'], poses: ['face_front', 'block', 'hit', 'skip', 'victory_1', 'stance'] },
+      // super (docs/roster2-prompts.md, sheet F); skipped until the file exists
+      { src: 'images/sprites/mido/sheet_F.png', props: true, palette: 'F', matchBy: 'headTop', match: ['super_1', 'idle_1'], poses: ['super_1', 'super_2', 'super_3'] }],
     portraits: FACES,
     alias: { ko: 'knockdown_2' }, // his sheet E K.O. is cut off by the image edge
   },
@@ -106,7 +118,9 @@ const SPRITE_CONFIG = {
       { src: 'images/sprites/arturo/sheet_B.png', match: ['walk_back_1', 'walk_fwd_1'], poses: ['walk_back_1', 'walk_back_2', 'walk_back_3', 'walk_back_4', 'walk_back_5', 'walk_back_6', 'crouch', 'jump_1', 'jump_2', 'jump_3'] },
       { src: 'images/sprites/arturo/sheet_C.png', match: ['punch_1', 'idle_1'], poses: ['punch_1', 'punch_2', 'strong_1', 'strong_2', 'kick_1', 'kick_2', 'crouch_punch', 'sweep_1', 'sweep_2', 'jump_kick', 'jump_punch', 'crouch_block'] },
       { src: 'images/sprites/arturo/sheet_D.png', match: ['special_3', 'idle_1'], poses: ['crouch_hit', 'knockdown_1', 'knockdown_2', 'getup_1', 'getup_2', 'victory_2', 'special_1', 'special_2', 'special_3'] },
-      { src: 'images/sprites/arturo/sheet_E.png', match: ['stance', 'idle_1'], poses: ['face_front', 'block', 'hit', 'ko', 'victory_1', 'stance'] }],
+      { src: 'images/sprites/arturo/sheet_E.png', match: ['stance', 'idle_1'], poses: ['face_front', 'block', 'hit', 'ko', 'victory_1', 'stance'] },
+      // super (docs/roster2-prompts.md, sheet F); skipped until the file exists
+      { src: 'images/sprites/arturo/sheet_F.png', props: true, palette: 'F', matchBy: 'headTop', match: ['super_1', 'idle_1'], poses: ['super_1', 'prop_robodog', 'prop_robodog_2'] }],
     portraits: FACES,
   },
   al: {
@@ -115,7 +129,9 @@ const SPRITE_CONFIG = {
       { src: 'images/sprites/al/sheet_B.png', match: ['walk_back_1', 'walk_fwd_1'], poses: ['walk_back_1', 'walk_back_2', 'walk_back_3', 'walk_back_4', 'walk_back_5', 'walk_back_6', 'crouch', 'jump_1', 'jump_2', 'jump_3'] },
       { src: 'images/sprites/al/sheet_C.png', match: ['punch_1', 'idle_1'], poses: ['punch_1', 'punch_2', 'strong_1', 'strong_2', 'kick_1', 'kick_2', 'crouch_punch', 'sweep_1', 'sweep_2', 'jump_kick', 'jump_punch', 'crouch_block'] },
       { src: 'images/sprites/al/sheet_D.png', match: ['special_3', 'idle_1'], poses: ['crouch_hit', 'knockdown_1', 'knockdown_2', 'getup_1', 'getup_2', 'victory_2', 'special_1', 'special_2', 'special_3'] },
-      { src: 'images/sprites/al/sheet_E.png', match: ['stance', 'idle_1'], poses: ['face_front', 'block', 'hit', 'ko', 'victory_1', 'stance'] }],
+      { src: 'images/sprites/al/sheet_E.png', match: ['stance', 'idle_1'], poses: ['face_front', 'block', 'hit', 'ko', 'victory_1', 'stance'] },
+      // super (docs/roster2-prompts.md, sheet F); skipped until the file exists
+      { src: 'images/sprites/al/sheet_F.png', props: true, palette: 'F', grid: 7.8, poses: ['super_1', 'super_2'] }],
     portraits: FACES,
   },
   max: {
@@ -124,7 +140,9 @@ const SPRITE_CONFIG = {
       { src: 'images/sprites/max/sheet_B.png', match: ['walk_back_1', 'walk_fwd_1'], poses: ['walk_back_1', 'walk_back_2', 'walk_back_3', 'walk_back_4', 'walk_back_5', 'walk_back_6', 'crouch', 'jump_1', 'jump_2', 'jump_3'] },
       { src: 'images/sprites/max/sheet_C.png', match: ['punch_1', 'idle_1'], poses: ['punch_1', 'punch_2', 'strong_1', 'strong_2', 'kick_1', 'kick_2', 'crouch_punch', 'sweep_1', 'sweep_2', 'jump_kick', 'jump_punch', 'crouch_block'] },
       { src: 'images/sprites/max/sheet_D.png', match: ['special_3', 'idle_1'], poses: ['crouch_hit', 'knockdown_1', 'knockdown_2', 'getup_1', 'getup_2', 'victory_2', 'special_1', 'special_2', 'special_3'] },
-      { src: 'images/sprites/max/sheet_E.png', match: ['stance', 'idle_1'], poses: ['face_front', 'block', 'hit', 'ko', 'victory_1', 'stance'] }],
+      { src: 'images/sprites/max/sheet_E.png', match: ['stance', 'idle_1'], poses: ['face_front', 'block', 'hit', 'ko', 'victory_1', 'stance'] },
+      // super (docs/roster2-prompts.md, sheet F); skipped until the file exists
+      { src: 'images/sprites/max/sheet_F.png', props: true, palette: 'F', matchBy: 'headTop', match: ['super_1', 'idle_1'], poses: ['super_1', 'super_2'] }],
     portraits: FACES,
   },
   nando: {
@@ -133,7 +151,9 @@ const SPRITE_CONFIG = {
       { src: 'images/sprites/nando/sheet_B.png', match: ['walk_back_1', 'walk_fwd_1'], poses: ['walk_back_1', 'walk_back_2', 'walk_back_3', 'walk_back_4', 'walk_back_5', 'walk_back_6', 'crouch', 'jump_1', 'jump_2', 'jump_3'] },
       { src: 'images/sprites/nando/sheet_C.png', match: ['punch_1', 'idle_1'], poses: ['punch_1', 'punch_2', 'strong_1', 'strong_2', 'kick_1', 'kick_2', 'crouch_punch', 'sweep_1', 'sweep_2', 'jump_kick', 'jump_punch', 'crouch_block'] },
       { src: 'images/sprites/nando/sheet_D.png', match: ['special_3', 'idle_1'], poses: ['crouch_hit', 'knockdown_1', 'knockdown_2', 'getup_1', 'getup_2', 'victory_2', 'special_1', 'special_2', 'special_3'] },
-      { src: 'images/sprites/nando/sheet_E.png', match: ['stance', 'idle_1'], poses: ['face_front', 'block', 'hit', 'ko', 'victory_1', 'stance'] }],
+      { src: 'images/sprites/nando/sheet_E.png', match: ['stance', 'idle_1'], poses: ['face_front', 'block', 'hit', 'ko', 'victory_1', 'stance'] },
+      // super (docs/roster2-prompts.md, sheet F); skipped until the file exists
+      { src: 'images/sprites/nando/sheet_F.png', props: true, palette: 'F', grid: 5.6, poses: ['super_1', 'prop_bmw'] }],
     portraits: FACES,
   },
   esther: {
@@ -142,7 +162,9 @@ const SPRITE_CONFIG = {
       { src: 'images/sprites/esther/sheet_B.png', match: ['walk_back_1', 'walk_fwd_1'], poses: ['walk_back_1', 'walk_back_2', 'walk_back_3', 'walk_back_4', 'walk_back_5', 'walk_back_6', 'crouch', 'jump_1', 'jump_2', 'jump_3'] },
       { src: 'images/sprites/esther/sheet_C.png', match: ['punch_1', 'idle_1'], poses: ['punch_1', 'punch_2', 'strong_1', 'strong_2', 'kick_1', 'kick_2', 'crouch_punch', 'sweep_1', 'sweep_2', 'jump_kick', 'jump_punch', 'crouch_block'] },
       { src: 'images/sprites/esther/sheet_D.png', match: ['special_3', 'idle_1'], poses: ['crouch_hit', 'knockdown_1', 'knockdown_2', 'getup_1', 'getup_2', 'victory_2', 'special_1', 'special_2', 'special_3'] },
-      { src: 'images/sprites/esther/sheet_E.png', match: ['stance', 'idle_1'], poses: ['face_front', 'block', 'hit', 'ko', 'victory_1', 'stance'] }],
+      { src: 'images/sprites/esther/sheet_E.png', match: ['stance', 'idle_1'], poses: ['face_front', 'block', 'hit', 'ko', 'victory_1', 'stance'] },
+      // super (docs/roster2-prompts.md, sheet F); skipped until the file exists
+      { src: 'images/sprites/esther/sheet_F.png', props: true, palette: 'F', matchBy: 'headTop', match: ['super_1', 'idle_1'], poses: ['super_1', 'super_2'] }],
     portraits: FACES,
   },
   abdulla: {
@@ -151,7 +173,9 @@ const SPRITE_CONFIG = {
       { src: 'images/sprites/abdulla/sheet_B.png', match: ['walk_back_1', 'walk_fwd_1'], poses: ['walk_back_1', 'walk_back_2', 'walk_back_3', 'walk_back_4', 'walk_back_5', 'walk_back_6', 'crouch', 'jump_1', 'jump_2', 'jump_3'] },
       { src: 'images/sprites/abdulla/sheet_C.png', match: ['punch_1', 'idle_1'], poses: ['punch_1', 'punch_2', 'strong_1', 'strong_2', 'kick_1', 'kick_2', 'crouch_punch', 'sweep_1', 'sweep_2', 'jump_kick', 'jump_punch', 'crouch_block'] },
       { src: 'images/sprites/abdulla/sheet_D.png', match: ['special_3', 'idle_1'], poses: ['crouch_hit', 'knockdown_1', 'knockdown_2', 'getup_1', 'getup_2', 'victory_2', 'special_1', 'special_2', 'special_3'] },
-      { src: 'images/sprites/abdulla/sheet_E.png', match: ['stance', 'idle_1'], poses: ['face_front', 'block', 'hit', 'ko', 'victory_1', 'stance'] }],
+      { src: 'images/sprites/abdulla/sheet_E.png', match: ['stance', 'idle_1'], poses: ['face_front', 'block', 'hit', 'ko', 'victory_1', 'stance'] },
+      // super (docs/roster2-prompts.md, sheet F); skipped until the file exists
+      { src: 'images/sprites/abdulla/sheet_F.png', props: true, palette: 'F', grid: 7.4, poses: ['super_1', 'super_2'] }],
     portraits: FACES,
   },
   dani: {
@@ -160,7 +184,9 @@ const SPRITE_CONFIG = {
       { src: 'images/sprites/dani/sheet_B.png', match: ['walk_back_1', 'walk_fwd_1'], poses: ['walk_back_1', 'walk_back_2', 'walk_back_3', 'walk_back_4', 'walk_back_5', 'walk_back_6', 'crouch', 'jump_1', 'jump_2', 'jump_3'] },
       { src: 'images/sprites/dani/sheet_C.png', match: ['punch_1', 'idle_1'], poses: ['punch_1', 'punch_2', 'strong_1', 'strong_2', 'kick_1', 'kick_2', 'crouch_punch', 'sweep_1', 'sweep_2', 'jump_kick', 'jump_punch', 'crouch_block'] },
       { src: 'images/sprites/dani/sheet_D.png', match: ['special_3', 'idle_1'], poses: ['crouch_hit', 'knockdown_1', 'knockdown_2', 'getup_1', 'getup_2', 'victory_2', 'special_1', 'special_2', 'special_3'] },
-      { src: 'images/sprites/dani/sheet_E.png', match: ['stance', 'idle_1'], poses: ['face_front', 'block', 'hit', 'ko', 'victory_1', 'stance'] }],
+      { src: 'images/sprites/dani/sheet_E.png', match: ['stance', 'idle_1'], poses: ['face_front', 'block', 'hit', 'ko', 'victory_1', 'stance'] },
+      // super (docs/roster2-prompts.md, sheet F); skipped until the file exists
+      { src: 'images/sprites/dani/sheet_F.png', props: true, palette: 'F', matchBy: 'headTop', match: ['super_1', 'idle_1'], poses: ['super_1', 'prop_duck', 'prop_duck_2'] }],
     portraits: FACES,
   },
   adri: {
@@ -169,7 +195,9 @@ const SPRITE_CONFIG = {
       { src: 'images/sprites/adri/sheet_B.png', match: ['walk_back_1', 'walk_fwd_1'], poses: ['walk_back_1', 'walk_back_2', 'walk_back_3', 'walk_back_4', 'walk_back_5', 'walk_back_6', 'crouch', 'jump_1', 'jump_2', 'jump_3'] },
       { src: 'images/sprites/adri/sheet_C.png', match: ['punch_1', 'idle_1'], poses: ['punch_1', 'punch_2', 'strong_1', 'strong_2', 'kick_1', 'kick_2', 'crouch_punch', 'sweep_1', 'sweep_2', 'jump_kick', 'jump_punch', 'crouch_block'] },
       { src: 'images/sprites/adri/sheet_D.png', match: ['special_3', 'idle_1'], poses: ['crouch_hit', 'knockdown_1', 'knockdown_2', 'getup_1', 'getup_2', 'victory_2', 'special_1', 'special_2', 'special_3'] },
-      { src: 'images/sprites/adri/sheet_E.png', match: ['stance', 'idle_1'], poses: ['face_front', 'block', 'hit', 'ko', 'victory_1', 'stance'] }],
+      { src: 'images/sprites/adri/sheet_E.png', match: ['stance', 'idle_1'], poses: ['face_front', 'block', 'hit', 'ko', 'victory_1', 'stance'] },
+      // super (docs/roster2-prompts.md, sheet F); skipped until the file exists
+      { src: 'images/sprites/adri/sheet_F.png', props: true, palette: 'F', grid: 5.6, poses: ['super_1', 'prop_cake'] }],
     portraits: FACES,
   },
   // Shared objects (docs/object-prompts.md): what the fighters throw (sheet O1) and the floor items (sheet O2), plus

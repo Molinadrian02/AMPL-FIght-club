@@ -263,6 +263,7 @@ class Fighter {
     return ['idle', this.st, expr];
   }
   draw(g, camX) {
+    drawCompanion(this, g, camX); // a friend's sidekick that follows him (roster.js: Arturo's R2-D2)
     if (this.ov) { drawFighterOv(this, g, camX); return; } // posed by a super cinematic
     const fx = this.fx, T = FIGHT_REF ? FIGHT_REF.tick : 0;
     if (this.state === 'caught') { // inside the Poké Ball, which shakes three times

@@ -118,3 +118,87 @@ SPECIAL MOVE (pulls a tool out of his jacket and throws it): special_1: reaches 
 CHARACTER DETAILS: Adri. Short dark brown hair, smile. Pink polo shirt, blue jeans, white trainers.
 SPECIAL MOVE (radio-controlled car, the car is NOT drawn): special_1: crouched, placing something small on the floor in front of him. special_2: standing, holding a radio remote controller with both hands, antenna up. special_3: same, thumbs pushing the sticks, leaning forward, excited face.
 ```
+
+---
+
+## Sheet F (supers)
+
+One new ChatGPT chat per fighter. Attach `images/sprites/<id>/sheet_A.png`, paste the **general super prompt** from `docs/super-prompts.md`, then the fighter's block below. Save as `images/sprites/<id>/sheet_F.png`. The game draws the effects (beams, coins, sparks, cables, smoke) and the things ChatGPT refuses: the piranha-style plant (Beatriz), Freddy (Alejandro) and R2-D2 (Arturo).
+
+| Fighter | Sheet F |
+|---|---|
+| all 14 | ✅ done 2026-12-16 (sizes: `grid` for Jaime, Al, Nando, Abdulla, Adri) |
+
+### Jaime: ¡DOCKER!
+```
+1. super_1: Jaime pointing up at the sky with one arm, holding an open laptop in the other hand, confident grin.
+2. prop_container: a big blue steel shipping container seen from the side, with the word DOCKER printed in big white letters on its side.
+```
+### Borja: ¡SILLAZO!
+```
+1. super_1: Borja pointing back over his shoulder with his thumb, smug grin.
+2. prop_chair: a black ergonomic office chair on five wheels, seen from the side, facing right, empty.
+```
+### Mario: ¡CRIPTOLLUVIA!
+```
+1. super_1: Mario crouching and typing fast on an open laptop resting on his knees.
+2. super_2: Mario standing, holding an open laptop with both hands, its screen turned toward the right, as if firing something out of it.
+```
+### Beatriz: ¡PLANTA CARNÍVORA!
+```
+1. super_1: Beatriz pointing down at the floor in front of her with a commanding gesture, wicked smile.
+2. super_2: Beatriz laughing with her hands on her hips.
+```
+### Arsany: ¡ESFINGE!
+```
+1. super_1: Arsany raising both arms toward the sky, as if summoning something.
+2. prop_sphinx: a big stone Egyptian sphinx (lion body, pharaoh head with a blue and gold striped headdress) lying down, seen from the side, facing right.
+```
+### Mido: ¡PISOTÓN GIGANTE!
+```
+1. super_1: Mido flexing both arms and roaring, veins popping.
+2. super_2: Mido jumping, one knee raised high, about to stomp down.
+3. super_3: Mido standing with one foot stomped hard on the ground, fists clenched.
+```
+### Arturo: ¡PERRO ROBOT!
+```
+1. super_1: Arturo whistling with two fingers in his mouth, other arm pointing forward.
+2. prop_robodog: a white and grey four-legged robot dog seen from the side, facing right, running.
+3. prop_robodog_2: the same robot dog leaping forward, front legs stretched out.
+```
+### Alejandro: ¡JUMPSCARE!
+```
+1. super_1: Alejandro with an evil grin, holding a flashlight pointed forward.
+2. super_2: Alejandro laughing with his arms crossed.
+```
+### Max: ¡ELECTROCUCIÓN!
+```
+1. super_1: Max holding a thick electric cable in each hand, the plugs pointed forward, arms extended to the right, crazy grin.
+2. super_2: Max celebrating with a fist pump.
+```
+### Nando: ¡BMW X7!
+```
+1. super_1: Nando waving goodbye with car keys in his hand.
+2. prop_bmw: a large black luxury SUV with no logos or brand text, seen from the side, facing right, with Nando at the wheel (grey hair and suit visible through the window).
+```
+### Esther: ¡MATCHA LÁSER!
+```
+1. super_1: Esther drinking from a cup of green matcha latte, eyes closed, relaxed.
+2. super_2: Esther pushing both palms forward to the right as if firing a beam (no beam drawn), intense look, hair blown back.
+```
+### Abdulla: ¡SUJÉTAMELO!
+```
+1. super_1: Abdulla throwing a huge uppercut, fist high above his head.
+2. super_2: Abdulla dusting off his hands, satisfied grin.
+```
+### Dani: ¡MICROPATO!
+```
+1. super_1: Dani pulling a small yellow rubber duck out of his jacket and holding it up.
+2. prop_duck: a GIANT yellow rubber duck with an orange beak, seen from the side, facing right.
+3. prop_duck_2: the same giant duck bending its head down to peck forward, beak open.
+```
+### Adri: ¡TARTAZO!
+```
+1. super_1: Adri holding a huge three-tier birthday cake above his head with both arms, about to throw it.
+2. prop_cake: a huge three-tier pink and white birthday cake with candles on top, seen from the side.
+```

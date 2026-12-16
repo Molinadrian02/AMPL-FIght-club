@@ -105,11 +105,12 @@ For "where is X / how do I change Y", see `docs/GUIDE.md`. It's the human-facing
   - anything that looks like a Pokémon, because the image itself is checked.
 
   The game draws those objects in code. Never suggest wording tricks to get a lookalike past the image check.
-- No fighter has sheet F yet: every super in `js/roster.js` is a code-drawn stand-in (see TODO.md).
+- All 14 fighters have sheet F (2026-12-16). Sheets where a raised arm or a held object fools `headTop` (Jaime, Abdulla, Adri) or drawn at another size (Al, Nando) use `grid:`. Still code-drawn: Beatriz's plant, Al's Freddy, Arturo's R2-D2 (`drawCompanion`, always rolling behind him), the effects.
+- `superDrop(..., { held: true })`: when `super_1` already shows the object in his hands (Adri's cake), he lobs it instead of it falling from the sky.
 
 ## Testing (no test framework in the repo)
 
-My harness lived in the session scratchpad (gone now), so rebuild it if needed:
+The harness lives in `tools/test/` (`./run.sh atlas=id,id | supers | specials | matches`; results in `tools/test/out/`, git-ignored). It works like this:
 - a copy of `index.html` with a scenario script, served by a threaded Python server with `request_queue_size = 128` (the default 5 drops script loads);
 - **give that page `<base href="/">`** if it isn't at the repo root. The game loads its atlases and stage strips by relative URL; when they 404 it silently falls back to code-drawn fighters, and every test still "passes". Assert `Object.keys(SPRITES).length === 15` (14 fighters + `objetos`) and `Object.keys(STAGE_IMG).length === 4` in every run;
 - headless Chrome loads `page.html#scenario`, calls `tick()` synchronously, then `render()`;
