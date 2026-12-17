@@ -935,7 +935,8 @@ class Fight {
       if (f.held && ITEMS[f.held]) { const nw = twidth(f.def.name); drawItemIcon(g, ITEMS[f.held], side ? W - XL - nw - 10 : XL + nw + 10, 32, 11); } // the item in hand
       const tag = this.tags[side]; tiny(g, tag, side ? W - 4 - tinyW(tag) : 4, 40, side ? '#ff8a8a' : '#8fe0ff');
       for (let i = 0; i < WINS_TO_WIN; i++) {
-        const wx = side ? W - XL - BW + 2 + i * 9 : XL + BW - 8 - i * 9, wy = 29;
+        // const wx = side ? W - XL - BW + 2 + i * 9 : XL + BW - 8 - i * 9, wy = 29; // [HIDDEN WIN] the first box sat under the RONDA label
+        const wx = side ? W - XL - BW + 14 + i * 9 : XL + BW - 20 - i * 9, wy = 29; // clear of the RONDA N label (x 170-230)
         g.fillStyle = OUTL; g.fillRect(wx - 1, wy - 1, 8, 8);
         g.fillStyle = this.wins[side] > i ? '#ffd84a' : '#3a3450'; g.fillRect(wx, wy, 6, 6);
         if (this.wins[side] > i) { g.fillStyle = '#fff4c0'; g.fillRect(wx + 1, wy + 1, 2, 2); }

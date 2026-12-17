@@ -37,6 +37,19 @@
       });
       await post('super1', { png: sheet.toDataURL() });
     }
+    if (mode === 'rounds') { // real rounds won by K.O. (hp set low, one punch): the HUD after each one
+      const FW = 800, FH = 450, sheet = document.createElement('canvas'); sheet.width = FW; sheet.height = FH * 3; const sg = sheet.getContext('2d');
+      go(new VersusScene({ mode: '2p', p1: 'max', p2: 'adri', stage: 0 })); const F = SCN.fight; R.rounds = [];
+      for (let k = 0; k < 3; k++) {
+        for (let i = 0; i < 900 && F.phase !== 'fight'; i++) tick();
+        F.e.hp = 1; F.p.x = F.e.x - 30; F.p.facing = 1; F.e.facing = -1; F.hit(F.p, F.e, MOVES.punch || Object.values(MOVES)[0], false);
+        let i = 0; for (; i < 400 && !F.result; i++) tick(); for (let j = 0; j < 60; j++) tick();
+        R.rounds.push({ wins: F.wins.slice(), round: F.round, phase: F.phase });
+        render(); sg.drawImage(cv, 0, k * FH, FW, FH);
+        for (let j = 0; j < 200 && F.phase !== 'intro' && !SCN.post; j++) tick();
+      }
+      await post('rounds', { png: sheet.toDataURL() });
+    }
     if (mode === 'supers') { // every super 3 times in a round: 45 life each, the third K.O.s and gives the round to the attacker
       const FW = 200, FH = 112, COLS = 10, sheet = document.createElement('canvas'); sheet.width = FW * COLS; sheet.height = FH * ROSTER.length; const sg = sheet.getContext('2d');
       R.supers = {};
