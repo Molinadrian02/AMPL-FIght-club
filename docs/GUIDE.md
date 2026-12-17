@@ -228,7 +228,7 @@ In `js/audio.js`.
 - **Sound effects:** `sfx(name)`. Each `case` builds the sound from synth tones (`osc`) and noise (`nz`), so there are no audio files. Add a new `case` to create a sound and call `sfx('mysound')` where you need it.
 - **Mute:** the M key (`toggleMute`); it mutes songs too.
 - **Old chiptune music:** set `CHIPTUNE = true` to bring it back. The tracks are in `TRACKS`; stages choose theirs with `music:` in `STAGES`.
-- **Background sounds** (crickets, wind; the old street noise and rain): `ambient()`. Each stage picks one with `ambient:` in `STAGES`.
+- **Background sounds** (crickets, wind; the old street noise and rain): `ambient()`. Each stage picks one with `ambient:` in `STAGES`, but they're all off (`AMBIENT = false` in `js/audio.js`): only the song or silence.
 
 ---
 
@@ -263,7 +263,7 @@ KeyK: [1, 'punch'],   // player 2 (1) punches with K
 
 ## 8. Stages (backgrounds)
 
-The stages are four real places (still the old group's, until the new photos arrive): an attic, a pool, a garden at dusk and the Castilla-La Mancha bridge. A stage has three parts, drawn by `js/stages.js`:
+The stages are four places of the AMPL lab: the hallway (vestíbulo), the lab office (laboratorio), the big open room (parque) and the robotics hall (nave). The old friends' places are commented out as `[OLD STAGES: AMIGOS]`. A stage has three parts, drawn by `js/stages.js`:
 
 1. **The background**: a 560 × 162 pixel-art strip, `assets/stages/<art>.png`. It moves at 55% of the camera's speed, and its bottom row is the floor line (y = 150).
 2. **The floor** the fighters stand on: drawn in code, in perspective, below the strip (`buildGround`).

@@ -1,6 +1,6 @@
 # Prompts for the stage backgrounds
 
-The game's stages are four real places: Marcos's attic, Bene's pool, Bene's garden at dusk, and the Castilla-La Mancha bridge. The photos are in `images/fondos/`. This guide turns each photo into a **pixel-art background** in the same style as the fighters, with ChatGPT.
+The game's stages are four places of the AMPL lab at UC3M (since 17/12/2026): the hallway (vestíbulo), the lab office (laboratorio), the big open room (parque) and the hall with the car and the robots (nave). The photos are in `images/fondos/`. The four earlier places (Marcos's attic, Bene's pool, Bene's garden at dusk, the bridge) are commented out of `STAGES` as `[OLD STAGES: AMIGOS]`; their blocks stay below. This guide turns each photo into a **pixel-art background** in the same style as the fighters, with ChatGPT.
 
 **What the game draws itself (don't worry about it in the image):**
 - **The floor** the fighters stand on, in perspective: wooden planks, pool tiles, lawn or grass. Everything below the image's floor line is cut away.
@@ -11,6 +11,10 @@ The game's stages are four real places: Marcos's attic, Bene's pool, Bene's gard
 
 | Place | File to make | Status |
 |---|---|---|
+| Vestíbulo (hallway) | `images/fondos/arte/vestibulo.png` | ✅ In the game |
+| Laboratorio (lab office) | `images/fondos/arte/laboratorio.png` | ✅ In the game |
+| Parque (big open room) | `images/fondos/arte/parque.png` | ✅ In the game |
+| Nave (hall with the car and robots) | `images/fondos/arte/nave.png` | ✅ In the game |
 | Marcos's attic | `images/fondos/arte/casa_marcos.png` | ✅ In the game |
 | Bene's pool | `images/fondos/arte/parcela_bene_1.png` | ✅ In the game |
 | Bene's garden at dusk | `images/fondos/arte/parcela_bene_2.png` | ✅ In the game |
@@ -72,6 +76,53 @@ Then paste the place's block right below it.
 ---
 
 ## Place blocks
+
+### Vestíbulo (`vestibulo`)
+Photo: `images/fondos/vestibulo.jpeg`
+```
+The ground-floor hallway of a university engineering building, from the attached photo, under white fluorescent light.
+- Top: a white ceiling of square panels.
+- Back wall: the lower third covered in polished brown-red marble slabs, the upper part plain white, with two small metal ventilation grilles.
+- In the middle, standing on the floor line: a wide open double doorway (two wooden doors swung open, the right one covered in brown marble pattern) into a small bright vestibule with cream walls and a cream double door at its back. Above the doorway a small dark sign plate.
+- Left: a big orange-and-cream building floor-plan board on the wall, and in front of it a tall navy roll-up banner standing on the floor line with "AMPL" in big orange letters at the top and small pictures of autonomous cars, a bus and a drone (no people in the pictures).
+- Right: a cork notice board with a few pinned papers.
+- A yellow-and-black barrier post next to the doorway.
+- Ground below the floor line: polished red-brown marble with white veins.
+```
+
+### Laboratorio (`laboratorio`)
+Photo: `images/fondos/laboratorio.jpeg`
+```
+A cluttered university robotics research lab office, from the attached photo, in daylight.
+- Back wall: plain white-grey wall. On the right, tall windows with dark frames looking out at a red brick wall.
+- Along the back, standing on the floor line: long grey desks full of monitors, laptops, keyboards, tangled cables, electronics boards, water bottles, coffee cups and a red 3D printer; empty black office chairs; a big black 3D printer box on a cabinet on the right.
+- On the wall: a research poster, a padel racket hanging from a hook, a small American football eagle poster.
+- Ground below the floor line: beige ceramic floor tiles.
+```
+
+### Parque (`parque`)
+Photo: `images/fondos/parque.jpeg`
+```
+A big open-plan university lab room, from the attached photo, under cold white fluorescent light.
+- Top: a white ceiling with long rows of fluorescent light panels going into the distance.
+- In the middle: a thick white concrete column, and behind it the room going back: desks with monitors, a whiteboard on the back wall, a window wall on the right with dark glass.
+- Left, standing on the floor line: grey metal shelves with blue equipment cases, a wooden pallet and a red toolbox.
+- Front left: a white table with an open-frame white computer rig (a big server/GPU tower without side panels) and a keyboard.
+- Empty black and red office chairs and a white table on the right.
+- Ground below the floor line: smooth light-grey floor.
+```
+
+### Nave (`nave`)
+Photo: `images/fondos/nave.jpeg`
+```
+A big industrial robotics hall of a university, from the attached photo, under bright work lights.
+- Top: a dark ceiling with metal ducts, pipes and long fluorescent lights; a yellow steel mezzanine walkway with railings at the back.
+- Thick yellow steel columns standing on the floor line, red brick walls.
+- Left, standing on the floor line: a white modern electric SUV seen from the side, with a roof rack full of sensors (lidar, cameras), and behind it a white wall covered in the word "robot" written in many languages.
+- Middle: several white collaborative robot arms mounted on metal workstations, behind yellow-and-black safety barrier tape on yellow posts; an orange industrial robot arm at the back.
+- Right: grey metal cabinets, aluminium equipment carts and a cable reel.
+- Ground below the floor line: shiny red epoxy floor with a white painted lane line.
+```
 
 ### Marcos's attic (`casa_marcos`)
 Photo: `images/fondos/casa_marcos.jpeg`

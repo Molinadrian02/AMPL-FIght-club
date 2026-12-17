@@ -152,7 +152,11 @@ function sfx(name, p) {
 }
 
 // ---------- ambient loops ----------
+// [AMBIENT off] (17/12/2026) no background noise (wind, crickets, street...): only the song (MÚSICA) or silence (M).
+// true brings the stage ambient loops back.
+const AMBIENT = false;
 function ambient(name) {
+  if (!AMBIENT) name = null;
   AU.ambWant = name;
   if (!AU.ac) return;
   if (AU.amb) { const old = AU.amb; old.g.gain.setTargetAtTime(0.0001, AU.ac.currentTime, 0.3); setTimeout(() => old.nodes.forEach(n => { try { n.stop(); } catch (e) { } }), 1500); AU.amb = null; }

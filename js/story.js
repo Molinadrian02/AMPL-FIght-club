@@ -71,6 +71,18 @@ function optionInput(item) {
 //   host: fighter always in the crowd when not fighting; crowd: number of spectators (6); slots: their x around the centre
 //   night: darker edges, crowdTint: [colour, amount] for the crowd, glow: lamps on the strip [{ x, y, r, col }]
 //   ambient: background sound (audio.js); music: chiptune track (only with CHIPTUNE on)
+// the AMPL lab at UC3M (17/12/2026)
+const STAGES = [
+  { name: 'VESTÍBULO', sub: 'LABORATORIO DE ROBÓTICA', art: 'vestibulo', seed: 51, host: null, haze: '#705349', ambient: null, music: 'fight',
+    floor: { style: 'tiles', size: 40, cols: ['#854e3f', '#7c4739', '#a87260'] } }, // red-brown marble with light seams
+  { name: 'LABORATORIO', sub: 'AMPL', art: 'laboratorio', seed: 52, host: null, haze: '#8a7464', ambient: null, music: 'fight',
+    floor: { style: 'tiles', size: 26, cols: ['#b69276', '#ae8a6e', '#8a6a54'] } },
+  { name: 'PARQUE', sub: 'LA SALA GRANDE', art: 'parque', seed: 53, host: null, haze: '#696b72', ambient: null, music: 'fight',
+    floor: { style: 'tiles', size: 60, cols: ['#9a9aa0', '#95959b', '#88888e'] } },
+  { name: 'NAVE', sub: 'ROBOTS Y COCHE AUTÓNOMO', art: 'nave', seed: 54, host: null, haze: '#8b4d3e', ambient: null, music: 'fight',
+    floor: { style: 'tiles', size: 400, cols: ['#af4235', '#aa3f33', '#a23c31'], decals: [{ x: [-400, 4000], d: [1.36, 1.39], col: '#e8dcd0' }] } }, // red epoxy, white lane line
+];
+/* [OLD STAGES: AMIGOS] the friends' places (attic, pool, garden, bridge) before the AMPL lab
 const STAGES = [
   { name: 'CASA DE MARCOS', sub: 'EL ÁTICO', art: 'casa_marcos', seed: 11, host: null, haze: '#3d261c', ambient: null, music: 'fight',
     floor: { style: 'planks', cols: ['#563221', '#4c2d20', '#2e1b13'] } },
@@ -86,6 +98,7 @@ const STAGES = [
     slots: [-310, -215, -120, -25, 235, 320], // nobody stands in front of the tiled sign (about +26 to +215 from the centre)
     floor: { style: 'field', cols: ['#5a5c30', '#4e5230', '#7a6e3c'] } },
 ];
+*/
 /* [OLD STAGES] the Raval street stages, drawn by buildStage (world.js); stageWorld (versus.js) still builds them if uncommented
 const STAGES = [
   {
@@ -278,8 +291,9 @@ class TitleScene {
     // this.items = ['1 JUGADOR VS CPU', '2 JUGADORES', 'DIFICULTAD', 'MÚSICA', 'OBJETOS', 'CONTROLES', 'CONFIGURAR MANDO']; // [BEFORE TORNEO]
     this.t = 0; this.sel = 0; this.items = ['1 JUGADOR VS CPU', '2 JUGADORES', 'TORNEO', 'DIFICULTAD', 'MÚSICA', 'OBJETOS', 'CONTROLES', 'CONFIGURAR MANDO'];
     // this.stage = TITLE_STAGE || (TITLE_STAGE = buildStage({ theme: 'joaquin', tod: 'night', seed: 777, arena: 600, crowd: 10 })); // [OLD STAGES]
-    // its own copy of Bene's garden at dusk, with Mario and Peño in front and the others watching
-    this.stage = TITLE_STAGE || (TITLE_STAGE = buildPhotoStage(STAGES.find(s => s.art === 'parcela_bene_2') || STAGES[0], { center: 620 }));
+    // its own copy of a stage (was Bene's garden at dusk), with Mario and Peño in front and the others watching
+    // this.stage = TITLE_STAGE || (TITLE_STAGE = buildPhotoStage(STAGES.find(s => s.art === 'parcela_bene_2') || STAGES[0], { center: 620 })); // [OLD STAGES: AMIGOS]
+    this.stage = TITLE_STAGE || (TITLE_STAGE = buildPhotoStage(STAGES.find(s => s.art === 'nave') || STAGES[0], { center: 620 })); // the robotics hall
     this.stage.cast(['mario', 'borja'], true);
     this.hero = new Actor(CH.mario, 0, 1, { anim: 'idle' }); this.capo = new Actor(CH.borja, 0, -1, { anim: 'idle' });
     playMusic('rumba'); ambient(this.stage.st.ambient); this.started = false;

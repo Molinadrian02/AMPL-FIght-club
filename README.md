@@ -105,20 +105,22 @@ Los súpers de Alba, Álvaro, Bene, Carlottis, Casado, Manu, Marcos, Oso y Peño
 
 **Dificultad de la CPU:** Fácil / Medio / Difícil, en el menú principal y en el menú de pausa. Cambia cómo juega y cuánto pega la CPU, no su vida.
 
-**Música:** dos canciones en `music/` (`epica.mp3` y `patricio.mp3`). Se elige con **MÚSICA** en el menú principal o en el de pausa (← →): ÉPICA, PATRICIO o NO (sin música). La elección se guarda en el navegador y la canción suena siempre, en los menús y en los combates. Para añadir otra canción: copiarla a `music/` y añadirla a `SONGS` en `js/audio.js`. La música chiptune original sigue en el código, apagada (`CHIPTUNE` en `js/audio.js`).
+**Música:** dos canciones en `music/` (`epica.mp3` y `patricio.mp3`). Se elige con **MÚSICA** en el menú principal o en el de pausa (← →): ÉPICA, PATRICIO o NO (sin música). La elección se guarda en el navegador y la canción suena siempre, en los menús y en los combates. Para añadir otra canción: copiarla a `music/` y añadirla a `SONGS` en `js/audio.js`. La música chiptune original sigue en el código, apagada (`CHIPTUNE` en `js/audio.js`). No hay sonido ambiente (viento, grillos...): solo la canción, o nada con M (`AMBIENT` en `js/audio.js` lo vuelve a encender).
 
 ## Escenarios
 
-Cuatro sitios reales. Cada fondo es un dibujo en pixel art hecho con ChatGPT a partir de una foto de `images/fondos/`:
+Cuatro sitios del laboratorio AMPL (UC3M). Cada fondo es un dibujo en pixel art hecho con ChatGPT a partir de una foto de `images/fondos/`:
 
 | Escenario | Foto | Dibujo (`images/fondos/arte/`) |
 |---|---|---|
-| Casa de Marcos · El ático | `casa_marcos.jpeg` | `casa_marcos.png` |
-| Parcela de Bene · La piscina | `parcela_bene_1.jpeg` | `parcela_bene_1.png` |
-| Parcela de Bene · Al anochecer | `parcela_bene_2.jpeg` | `parcela_bene_2.png` |
-| Puente de Castilla-La Mancha · Río Tajo | `puente.jpg` | `puente.png` |
+| Vestíbulo · Laboratorio de robótica | `vestibulo.jpeg` | `vestibulo.png` |
+| Laboratorio · AMPL | `laboratorio.jpeg` | `laboratorio.png` |
+| Parque · La sala grande | `parque.jpeg` | `parque.png` |
+| Nave · Robots y coche autónomo | `nave.jpeg` | `nave.png` |
 
-**El público son los propios luchadores.** Los que no están peleando (hasta 6; Marcos en su casa y Bene en su parcela siempre que no peleen) miran el combate desde el fondo y reaccionan:
+Los cuatro sitios de antes (el ático de Marcos, la piscina y el jardín de Bene, el puente) siguen en el código, comentados (`[OLD STAGES: AMIGOS]` en `js/story.js`).
+
+**El público son los propios luchadores.** Los que no están peleando (hasta 6) miran el combate desde el fondo y reaccionan:
 - celebran los golpes de su luchador;
 - se asustan con los súpers;
 - en el K.O. y al final de la ronda, los de un lado lo celebran y los del otro se lamentan.

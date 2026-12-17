@@ -19,6 +19,12 @@
 //    bright:   -1..1 added light (default 0);  contrast, sat: multipliers (default 1)
 // ============================================================
 const STAGE_CONFIG = {
+  // the AMPL lab at UC3M (17/12/2026)
+  vestibulo: { art: { src: 'images/fondos/arte/vestibulo.png', horizon: 740 }, photo: { src: 'images/fondos/vestibulo.jpeg', horizon: 900, dither: .3 } },
+  laboratorio: { art: { src: 'images/fondos/arte/laboratorio.png', horizon: 682 }, photo: { src: 'images/fondos/laboratorio.jpeg', horizon: 800, dither: .3 } },
+  parque: { art: { src: 'images/fondos/arte/parque.png', horizon: 737 }, photo: { src: 'images/fondos/parque.jpeg', horizon: 700, dither: .3 } },
+  nave: { art: { src: 'images/fondos/arte/nave.png', horizon: 694 }, photo: { src: 'images/fondos/nave.jpeg', horizon: 820, dither: .3 } },
+  // [OLD STAGES: AMIGOS] still built (cheap), out of STAGES in js/story.js
   casa_marcos: { art: { src: 'images/fondos/arte/casa_marcos.png', horizon: 554 }, photo: { src: 'images/fondos/casa_marcos.jpeg', x: [0, 739], horizon: 1000, dither: .3 } },
   parcela_bene_1: { art: { src: 'images/fondos/arte/parcela_bene_1.png', horizon: 791 }, photo: { src: 'images/fondos/parcela_bene_1.jpeg', x: [0, 736], horizon: 388, dither: .3 } },
   parcela_bene_2: { art: { src: 'images/fondos/arte/parcela_bene_2.png', horizon: 650 }, photo: { src: 'images/fondos/parcela_bene_2.jpeg', x: [0, 731], horizon: 232, dither: .3 } },

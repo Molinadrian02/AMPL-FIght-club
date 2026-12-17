@@ -115,6 +115,16 @@
       shots.forEach((c, i) => sg.drawImage(c, (i % 2) * cv.width, Math.floor(i / 2) * cv.height));
       await post('tourney', { png: sheet.toDataURL() });
     }
+    if (mode === 'stages') { // every stage mid-fight (fighters apart, crowd on), one screen each
+      const sheet = document.createElement('canvas'); sheet.width = cv.width * 2; sheet.height = cv.height * Math.ceil(STAGES.length / 2); const sg = sheet.getContext('2d');
+      STAGES.forEach((st, i) => {
+        go(new VersusScene({ mode: '2p', p1: ROSTER[i * 3 % 14], p2: ROSTER[(i * 3 + 5) % 14], stage: i })); const F = SCN.fight;
+        for (let k = 0; k < 900 && F.phase !== 'fight'; k++) tick(); for (let k = 0; k < 30; k++) tick();
+        render(); sg.drawImage(cv, (i % 2) * cv.width, Math.floor(i / 2) * cv.height);
+      });
+      R.stageNames = STAGES.map(s => s.name);
+      await post('stages', { png: sheet.toDataURL() });
+    }
     if (mode === 'items') { // every floor item lying on the floor, in two screens
       const sheet = document.createElement('canvas'); sheet.width = cv.width; sheet.height = cv.height * 2; const sg = sheet.getContext('2d');
       const ids = Object.keys(ITEMS);

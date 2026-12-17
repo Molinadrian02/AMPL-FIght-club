@@ -68,7 +68,7 @@ For "where is X / how do I change Y", see `docs/GUIDE.md`. It's the human-facing
 
 ## Stages
 
-- **Places:** four real places from the photos in `images/fondos/`: Marcos's attic, Bene's pool, Bene's garden at dusk, the bridge (from the old group; their `host` is null now, see TODO.md).
+- **Places:** four places of the AMPL lab at UC3M, from the photos in `images/fondos/`: vestíbulo (hallway), laboratorio (lab office), parque (the big open room), nave (robotics hall with the car). The old friends' places (attic, pool, garden, bridge) are commented out as `[OLD STAGES: AMIGOS]` (2026-12-17).
 - **Backgrounds:** the user makes them with ChatGPT from `docs/stage-prompts.md` (its status table tracks which exist) and saves them in `images/fondos/arte/<art>.png`.
   - `python3 tools/build_stages.py` cuts each into a 560×162 strip in `assets/stages/`. Settings are in `tools/stages.config.js`.
   - Until an art file exists, the tool uses the photo as a stand-in. All 4 art files exist (2026-10-30).
@@ -76,7 +76,7 @@ For "where is X / how do I change Y", see `docs/GUIDE.md`. It's the human-facing
 - **Geometry:**
   - The strip's bottom row is the floor line (y = 150). It moves at parallax 0.55 (= `floorF(150)`), centred on `ARENA_C`, so the seam with the floor never slides.
   - The floor is code-drawn (`buildGround` styles `planks` / `tiles` / `lawn` / `field`).
-  - Colours, host, lamps and ambient sound are per stage in `STAGES`. The build log suggests the colours.
+  - Colours, host and lamps are per stage in `STAGES`. The build log suggests the colours. Ambient sound is off (`AMBIENT = false` in audio.js, `[AMBIENT off]`): only the song or mute.
 - **The crowd:**
   - Who: the fighters who aren't fighting, picked by `cast()` with the host first.
   - Drawing: exactly half size, through `drawHalf`. At RES 2 one art pixel is one canvas pixel, and the anchors are snapped so the pixels stay crisp; other scales blur.
