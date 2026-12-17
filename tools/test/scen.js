@@ -46,6 +46,19 @@
         if (r === 3) { render(); await post('match', { png: cv.toDataURL() }); }
       }
     }
+    if (mode === 'items') { // every floor item lying on the floor, in two screens
+      const sheet = document.createElement('canvas'); sheet.width = cv.width; sheet.height = cv.height * 2; const sg = sheet.getContext('2d');
+      const ids = Object.keys(ITEMS);
+      for (let s = 0; s < 2; s++) {
+        go(new VersusScene({ mode: '2p', p1: 'jaime', p2: 'borja', stage: 1 })); const F = SCN.fight;
+        for (let i = 0; i < 900 && F.phase !== 'fight'; i++) tick();
+        F.p.x = F.camX + 30; F.e.x = F.camX + 370; F.items = [];
+        ids.slice(s * 7, s * 7 + 7).forEach((id, i) => F.items.push({ id, it: ITEMS[id], x: F.camX + 70 + i * 44, state: 'floor', t: 0, life: 9999, from: null }));
+        tick(); render(); sg.drawImage(cv, 0, s * cv.height);
+      }
+      R.items = ids.length;
+      await post('items', { png: sheet.toDataURL() });
+    }
     if (mode === 'specials') { // both specials of everyone against a standing opponent: damage dealt
       const FW = 200, FH = 112, COLS = 6, sheet = document.createElement('canvas'); sheet.width = FW * COLS * 2; sheet.height = FH * ROSTER.length; const sg = sheet.getContext('2d');
       R.specials = {};

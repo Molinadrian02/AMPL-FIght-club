@@ -1,6 +1,6 @@
 # Lo que falta — AMPL FIGHT CLUB
 
-Estado a 16/12/2026. El juego ya funciona con los 14 luchadores: tienen todas sus poses (hojas A–F), un especial y un especial 2 cada uno, y un súper. Las 14 partidas de prueba (CPU contra CPU, a 3 rondas) terminan bien y no hay errores. Lo que falta, de más a menos importante:
+Estado a 17/12/2026. El juego ya funciona con los 14 luchadores: tienen todas sus poses (hojas A–F), un especial y un especial 2 cada uno, y un súper. Las 14 partidas de prueba (CPU contra CPU, a 3 rondas) terminan bien y no hay errores. Lo que falta, de más a menos importante:
 
 ## 1. Súper
 
@@ -10,16 +10,16 @@ Estado a 16/12/2026. El juego ya funciona con los 14 luchadores: tienen todas su
 
 ## 2. Objetos arrojadizos de los especiales
 
-Todo lo que lanzan los especiales está dibujado en código (`ROSTER_PROJ` en `js/roster.js`): escudo VPN, balón de vóley, barrotes, móvil de tapa, café, churros y porras, láser de R2-D2, mascota de Claude Code, pañal y cigüeña, factura, dron, herramientas, coche teledirigido. Se pueden mejorar con una hoja de objetos nueva (`docs/object-prompts.md`, atlas `objetos`).
+✅ Dibujados con ChatGPT (hoja `images/objetos/sheet_P1.png`, 17/12/2026): escudo VPN, móvil de tapa, vaso de café, churro, porra, factura, llave inglesa, martillo, destornillador, coche teledirigido y la cigüeña. Siguen en código (son efectos o ChatGPT no los dibuja): el chorro de café, los barrotes, el láser, la mascota de Claude Code, la bomba del dron y los balones.
 
 - ✅ **R2-D2** va siempre rodando detrás de Arturo (dibujado en código, `drawCompanion` en `js/roster.js`) y se le enciende el ojo cuando dispara el láser.
 - ✅ **Especial 2:** los segundos especiales inventados se quedan como están.
 
 ## 3. Objetos del suelo (uno por amigo)
 
-✅ Hechos los 14 (`ITEMS` en `js/roster.js`), dibujados en código de momento: portátil con VPN (Jaime), balón de vóley (Borja), mancuerna (Mario), calcetines locos (Beatriz), café derramado (Arsany), bocadillo que cura 25 (Mido), sable láser (Arturo), altavoz AC/DC (Al), casco de F1 que da armadura (Max), pañal sucio (Nando), carta de Hacienda (Esther), minidron (Abdulla), caja de herramientas (Dani), trozo de tarta (Adri).
+✅ Hechos los 14 (`ITEMS` en `js/roster.js`): portátil con VPN (Jaime), balón de vóley (Borja), mancuerna (Mario), calcetines locos (Beatriz), café derramado (Arsany), bocadillo que cura 25 (Mido), sable láser (Arturo), altavoz AC/DC (Al), casco de F1 que da armadura (Max), pañal sucio (Nando), carta de Hacienda (Esther), minidron (Abdulla), caja de herramientas (Dani), trozo de tarta (Adri).
 
-- Falta: dibujarlos con ChatGPT en una hoja de objetos (`docs/object-prompts.md`, atlas `objetos`) para que no sean los dibujos sencillos en código.
+- ✅ Dibujados con ChatGPT (hoja `images/objetos/sheet_I1.png`, 17/12/2026). El balón de vóley sigue siendo la pelota dibujada en código.
 
 ## 4. Escenarios
 
@@ -35,8 +35,8 @@ Los 4 escenarios son de los sitios del grupo antiguo: el ático de Marcos, la pi
 - Pantalla de título: pone «AMPL / FIGHT CLUB»; falta un logo propio si se quiere.
 - La CPU es igual para todos (`CPU_AI` en `js/versus.js`); se le podría dar personalidad a cada uno.
 - Los colores del recuadro de cada luchador en la pantalla de selección están en `ROSTER_CAST` (`js/roster.js`).
-- `docs/GUIDE.md` sigue describiendo al reparto antiguo: actualizarlo.
-- El código de proyectiles del reparto antiguo (chancla, gorra, gato, bomba de Isaac, ¡PROTESTO!…) sigue en `Proj` (`js/fight.js`) por si se reutiliza; borrarlo si no se usa.
+- ✅ `docs/GUIDE.md` actualizado al reparto nuevo.
+- ✅ Los proyectiles del reparto antiguo (chancla, gorra, gato, bomba de Isaac, ¡PROTESTO!…) están comentados en `Proj` (`js/fight.js`, `[OLD CHARS]`).
 
 ## 6. Subirlo a GitHub
 

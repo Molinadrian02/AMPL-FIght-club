@@ -1,6 +1,6 @@
 # How the game is built, and where to change things
 
-A practical map for anyone who wants to change **WOLFGVNG FIGHT CLUB** by hand: where each thing lives and what to edit. You don't need to know the whole code; find the section for what you want to change.
+A practical map for anyone who wants to change **AMPL FIGHT CLUB** by hand: where each thing lives and what to edit. You don't need to know the whole code; find the section for what you want to change.
 
 **Basics**
 - Everything is plain JavaScript in `js/`. There's no build step: edit a file, save, reload the browser.
@@ -26,16 +26,17 @@ A practical map for anyone who wants to change **WOLFGVNG FIGHT CLUB** by hand: 
 | `assets/fighters/` | the **generated** sprite atlases. Don't edit; rebuild them (section 2) |
 | `js/world.js` | the old Raval street stages (no longer in the list) and the perspective-floor maths the new stages reuse |
 | `js/stages.js` | the **stages**: background strip, floor, and the **crowd** of fighters reacting to the fight |
-| `js/objects.js` | the **objects**: balls drawn as shaded spheres that spin, and the cap, sandal and cat (from the objects atlas, or code-drawn stand-ins) |
+| `js/objects.js` | the **objects**: balls drawn as shaded spheres that spin, and the small objects from the objects atlas (`objFrames`), or their code-drawn stand-ins |
 | `js/items.js` | the **floor items** the crowd throws in: the list (`ITEMS`), picking up, using, effects |
 | `js/fight.js` | **moves and hits, specials, projectiles, rounds, timer, KO, CPU AI, the HUD** |
-| `js/supers.js` | the **supers** (one scripted scene per fighter) and the super bar speed |
+| `js/roster.js` | **the 14 fighters**: `ROSTER_CAST` (name, colour), their specials (`SPECIALS`), what the specials throw (`ROSTER_PROJ`), their supers (`addSuper`), their floor items (`ITEMS`), Arturo's R2-D2 |
+| `js/supers.js` | the **super engine** (`SuperScene`, the `S.*` helpers) and the super bar speed; the scripts themselves are in `roster.js` |
 | `js/story.js` | screen switching (`go`, `goFade`), difficulty, **stage list (`STAGES`)**, **title menu**, **controls screen**. The old story mode is commented out at the bottom |
 | `js/versus.js` | **fighter list (`ROSTER`)**, CPU tuning, **character select**, the **fight screen**, pause and end-of-match menus |
 | `js/main.js` | the main loop (60 ticks/s) |
 | `tools/` | the tools that turn the AI drawings into sprites (`build_sprites.py`) and stage backgrounds (`build_stages.py`) |
 | `images/sprites/<name>/` | the AI sprite sheets (A–F) for each fighter |
-| `images/objetos/` | the AI object sheets (O1, O2), made with `docs/object-prompts.md` |
+| `images/objetos/` | the AI object sheets (I1 floor items, P1 specials' objects), made with `docs/object-prompts.md` |
 | `images/fondos/` | the photos of the stages' places; the ChatGPT backgrounds go in `images/fondos/arte/` |
 | `assets/stages/` | the **generated** stage backgrounds. Don't edit; rebuild them (section 8) |
 | `music/` | the background songs (MP3) |
@@ -51,14 +52,14 @@ A practical map for anyone who wants to change **WOLFGVNG FIGHT CLUB** by hand: 
 1. Save the sheet as PNG with a flat magenta `#FF00FF` background, every figure facing right.
 2. In `tools/sprites.config.js`, add the sheet to that fighter's `sheets` list. Name the figures in reading order (left to right, then the next row). Use `'skip'` for a figure you don't want:
    ```js
-   { src: 'images/sprites/alba/sheet_E.png', match: ['stance', 'idle_1'], poses: ['face_front', 'block', 'hit', 'ko', 'victory_1', 'stance'] },
+   { src: 'images/sprites/borja/sheet_E.png', match: ['stance', 'idle_1'], poses: ['face_front', 'block', 'hit', 'ko', 'victory_1', 'stance'] },
    ```
    The `match` part makes this sheet the same size as the rest: here, the sheet's `stance` comes out as tall as the already-cut `idle_1`. The options are explained at the top of `sprites.config.js`.
-3. Run `python3 tools/build_sprites.py alba` (or with no name, to rebuild everyone). It needs Google Chrome.
-   - It writes `assets/fighters/alba.png`, `alba_alt.png` (the recoloured copy for mirror matches), `alba.json` and `sprites-data.js`.
+3. Run `python3 tools/build_sprites.py borja` (or with no name, to rebuild everyone). It needs Google Chrome.
+   - It writes `assets/fighters/borja.png`, `borja_alt.png` (the recoloured copy for mirror matches), `borja.json` and `sprites-data.js`.
    - The log shows how many figures it found and the size of each pose. If the counts don't match, the names are shifted.
    - It also evens out the size: every pose of sheets A–E is re-cut so its head is as big as in `idle_1` (the AI often draws a row, or a whole sheet, smaller or bigger than the stance). The log shows this per row under `size fit`: `walk_fwd_1 0.80` means that head was at 80% of `idle_1`'s, and `-> x1.27` is the size change applied to the row. Poses marked `?` can't be measured (frontal or tilted heads) and take their row's size.
-4. Reload the game. To see what the cutter detected, open http://localhost:8765/tools/sprite-cutter.html?char=alba&debug=1 while `serve.py` is running.
+4. Reload the game. To see what the cutter detected, open http://localhost:8765/tools/sprite-cutter.html?char=borja&debug=1 while `serve.py` is running.
 
 **Pose names** the game understands:
 - `idle_1-4`, `walk_fwd_1-6`, `walk_back_1-6`
@@ -133,21 +134,22 @@ jab: { anim: 'jab', s: 4, a: 3, r: 8, dmg: 5, hs: 14, bs: 8, push: 2.4, box: [6,
 | `cd` | cooldown in ticks |
 | `spawn: { at, type }` | throws a projectile `type` at tick `at` |
 | `flip` | the move is a jump |
-| `hop` | small jump, as in Oso's ground pound |
-| `multi: n` | hits again every `n` ticks while active (Marcos's PICO) |
+| `hop` | small jump before the hit |
+| `multi: n` | hits again every `n` ticks while active |
 | `hitPop` | text on each hit |
 | `name` | the move list name when there's no `pop` |
-| `fly: [vx, vy]` | a jump attack (Mario's knee) |
-| `spin` | the kick frames alternate sides while active (Alba's spinning kick) |
-| `teleport` | reappears behind the opponent (Belli) |
-| `counter` | a stance: a punch or kick landing during it is countered with `COUNTER_HIT` (Casado, `Fight.counter`) |
+| `fly: [vx, vy]` | a jump attack (Borja's ¡BLOQUEO! knee) |
+| `spin` | the kick frames alternate sides while active |
+| `teleport` | reappears behind the opponent (Jaime's ¡CAMBIO DE SERVIDOR!) |
+| `counter` | a stance: a punch or kick landing during it is countered with `COUNTER_HIT` (`Fight.counter`) |
 | `ai: [min, max]` | the distance at which the CPU uses it |
 
-**Projectiles** (ball, cap, sandal, tennis ball, cat, shout, shock wave, and the second specials' lob, boomerang, smash, homing sandal, ¡PROTESTO! bubble, Isaac bomb, pouncing cat): class `Proj`.
-- The constructor sets speed, damage and size per `type`. `high` = must be blocked standing; `hits` = how many times it can hit (the boomerang: 2); `custom` = it handles its own hits in `update` (the bomb's explosion, the cat that clings); `noClash` = other projectiles go through it.
-- `draw()` draws each type, with a shadow on the floor (`objShadow`).
-- `spawnProj` picks the throw sound.
-- To add a new one: give it a `type` in `SPECIALS`, and add a line in the constructor and a drawing in `draw()`.
+**Projectiles:** class `Proj` in `js/fight.js`; the 14 fighters' objects are defined in `ROSTER_PROJ` (`js/roster.js`).
+- Each entry has a motion `m` (`straight`, `ground` = block it crouching, `arc`, `lob` = drops on the opponent, `drop` = falls from the sky, `down` = smashed at the shins), speed, damage (`dmg`), size (`w`, `h`), and optional `kd` (knockdown), `hits`, `boom` (explodes), `spin`.
+- `obj: 'name'` draws the `obj_name` drawing from the objects atlas when it exists; otherwise its `draw(g, P, p)` code drawing is used.
+- `high` = must be blocked standing; `noClash` = other projectiles go through it.
+- Max's tennis balls (`tennis`, `smash`) are the only ones still defined in `Proj` itself. The old group's projectiles there are commented out (`[OLD CHARS]`).
+- To add a new one: an entry in `ROSTER_PROJ`, and its name as `spawn.type` in the fighter's `SPECIALS`.
 
 **The objects' drawings** (`js/objects.js`):
 - **Balls** (`BALLS`: football, tennis, Poké Ball, tear, bomb) are painted as spheres pixel by pixel: lit from the top-left, 3 tones, a highlight, a dark outline, and their pattern on the sphere (the football's pentagons sit where a real ball has them). Each has 16 spin angles. `drawBall(g, kind, x, y, size, angle)`; a projectile adds to its angle as it flies, so it really rolls.
@@ -162,12 +164,12 @@ jab: { anim: 'jab', s: 4, a: 3, r: 8, dmg: 5, hs: 14, bs: 8, push: 2.4, box: [6,
 
 **Health:** every fighter starts at 100 (`this.maxHp = 100` in the `Fighter` constructor).
 
-**Floor items** (`js/items.js`): every 12–20 s (`ITEM_EVERY`) a friend in the crowd throws their own item in (`Fight.spawnItem`, `stage.toss`).
-- One line per item in `ITEMS`: `owner` (whose item it is), `name`, `kind` (`'throw'`, `'floor'`: the toy car, `'trap'`: the poop, `'power'`: works when picked up), `obj` (its drawing) or `ball` + `d`, `dmg`, `kd`, `fx` (effect) and `pop` (text).
+**Floor items** (`js/items.js`; the list is in `js/roster.js`): every 12–20 s (`ITEM_EVERY`) a friend in the crowd throws their own item in (`Fight.spawnItem`, `stage.toss`).
+- One line per item in `ITEMS`: `owner` (whose item it is), `name`, `kind` (`'throw'`, `'floor'`: Abdulla's minidrone, `'trap'`: the coffee spill, the nappy, `'power'`: works when picked up), `obj` (its drawing) or `ball` + `d`, `dmg`, `kd`, `fx` (effect) and `pop` (text).
 - Effects and how long they last: `ITEM_FX` (ticks). Where they act: `Fighter.spdK` (slow, stuck), the `'caught'` state (Poké Ball), `PadCtrl.update` (hacked: left/right swapped), `Fight.hit` (armour), `Fighter.draw` (their look).
 - Crouching on an item picks it up (`Fight.tryPickup`); punch uses it (`Fight.useItem` → the `toss` move → a `Proj` of type `'item'`); a hit drops it (`Fight.dropItem`).
 - On/off: `GAME.items` (`itemsOn()`, `setItems()` in `js/story.js`), the OBJETOS option.
-- To add an item: a line in `ITEMS`, its drawing (sheet O2 or a stand-in in `OBJ_STANDIN`), and its effect if it's new.
+- To add an item: a line in `ITEMS`, its drawing (sheet I1 or a stand-in in `OBJ_STANDIN`), and its effect if it's new.
 
 **Hit and hurt boxes** (the areas that can hit and be hit): `Fighter.hurtbox()` and `Fighter.hitbox()`.
 
@@ -193,21 +195,21 @@ What happens after the match (rematch / pick fighters / main menu): `VersusScene
 
 ## 5. The super move
 
-In `js/supers.js`.
+The engine is in `js/supers.js`; each fighter's super script is in `js/roster.js` (`addSuper(id, name, script)`). Shared scripts: `superRunOver` (something runs the opponent over) and `superDrop` (something falls on them, or with `held: true` is thrown from the hands).
 
 - **Bar speed:** `SUPER_CHARGE` at the top: higher fills faster. The amounts gained per hit are in `Fight.hit()` and `Fight.gain()` (`js/fight.js`). It's once per match: see `canSuper` in `js/fight.js`.
-- **Super name and script per fighter:** `SUPERS`. Each script is a `function*` (one step per tick) that moves the fighters and props and ends with `S.finish(...)`, which knocks the opponent out. Helpers inside a script:
+- **Super name and script per fighter:** `addSuper` in `js/roster.js` (fills `SUPERS`). Each script is a `function*` (one step per tick) that moves the fighters and props and ends with `S.finish(...)`, which knocks the opponent out. Helpers inside a script:
 
   | Helper | What it does |
   |---|---|
   | `S.set(fighter, { pose: 'super_1\|idle_1' })` | shows a pose (`super_1` if it exists, otherwise `idle_1`) |
-  | `S.prop({ kind: 'car', x, ... })` | adds an object: a car, tank, yogurt… |
+  | `S.prop({ kind: 'bmw', x, ... })` | adds an object: the SUV, the sphinx, the duck… (`prop_<kind>` from sheet F, or `PROP_DRAW[kind]`) |
   | `S.wait(n)` / `S.until(fn)` | waits n ticks / until something happens |
   | `S.spread(dist)` | makes the two fighters step apart |
   | `S.say(x, y, 'TEXT')` | text that pops up |
   | `S.boom(x, y, big)`, `S.poof(x)` | a hit spark / a puff of smoke |
 
-- **Object sizes on screen:** `PROP_SIZE`.
+- **Object sizes on screen:** `PROP_SIZE` (in `js/roster.js`).
 - **Fallback drawings when there's no sheet F:** `PROP_DRAW`.
 - **The cut-in banner with the face and super name:** `drawCutin` in `js/fight.js`.
 
@@ -260,7 +262,7 @@ KeyK: [1, 'punch'],   // player 2 (1) punches with K
 
 ## 8. Stages (backgrounds)
 
-The stages are four real places: Marcos's attic, Bene's pool, Bene's garden at dusk and the Castilla-La Mancha bridge. A stage has three parts, drawn by `js/stages.js`:
+The stages are four real places (still the old group's, until the new photos arrive): an attic, a pool, a garden at dusk and the Castilla-La Mancha bridge. A stage has three parts, drawn by `js/stages.js`:
 
 1. **The background**: a 560 × 162 pixel-art strip, `assets/stages/<art>.png`. It moves at 55% of the camera's speed, and its bottom row is the floor line (y = 150).
 2. **The floor** the fighters stand on: drawn in code, in perspective, below the strip (`buildGround`).
@@ -274,7 +276,7 @@ The stages are four real places: Marcos's attic, Bene's pool, Bene's garden at d
 | `art` | the background strip (see below) |
 | `floor` | `style`: `planks`, `tiles`, `lawn` or `field`; `cols`: `[main, second, seams / detail]`; `size`: the tile size for `tiles` (22 units by default); `edge`: a stone edge along the floor line (the pool); `decals`: rugs or tarps, `{ x: [from, to], d: [from, to], col, rim }` (x in world units around the arena centre 620; d is the depth: 1 under the fighters, 1.65 at the crowd, 1.82 at the floor line) |
 | `haze` | the colour the floor fades into near the floor line |
-| `host` | a fighter who is always in the crowd when he isn't fighting (Marcos at his house, Bene at his parcela) |
+| `host` | a fighter who is always in the crowd when he isn't fighting (the friend whose place it is) |
 | `crowd`, `slots` | how many spectators (6) and where they stand (world x around the centre; the left half supports J1, the right half J2) |
 | `night`, `crowdTint`, `glow` | darker edges; a colour mixed into the crowd; lamps on the strip `[{ x, y }]` (strip pixels) with a pool of light on the floor |
 | `ambient` | background sound: `null`, `'crickets'`, `'wind'` (also `'street'`, `'rain'`) |
@@ -357,13 +359,11 @@ The layout constants are at the top of the function: `BW` bar width, `XL` margin
 ## 11. Adding a new fighter (checklist)
 
 1. **Drawings:** make their sheets with `docs/pose-prompts.md` (the "new characters" section) and save them in `images/sprites/<folder>/`.
-2. **`tools/sprites.config.js`:** add an entry like Manu's or Casado's, then run `python3 tools/build_sprites.py <id>`.
-3. **`js/art.js`:** add them to `CH` (copy an existing `mkChar(HDB({...}))` line).
-   - `id` must match the config; `name` is what the game shows; `color` is their player colour.
-   - The rest is only used if the sprites are missing.
-4. **`js/versus.js`:** add the `id` to `ROSTER` (6 per row on the select screen).
-5. **`js/fight.js`:** give them a special in `SPECIALS`.
-6. **`js/supers.js`:** give them a super in `SUPERS` (copy the simplest one, e.g. Bene's or Oso's).
+2. **`tools/sprites.config.js`:** add an entry like any of the 14, then run `python3 tools/build_sprites.py <id>`.
+3. **`js/roster.js`:** add a line to `ROSTER_CAST` (`id` must match the config; `name` is what the game shows; `color` is their player colour; the look is only used if the sprites are missing). That also puts them on the select screen.
+4. **`js/roster.js`:** give them `special` + `special2` in `SPECIALS` (and their thrown object in `ROSTER_PROJ`).
+5. **`js/roster.js`:** give them a super with `addSuper` (copy a simple one, e.g. Jaime's `superDrop`).
+6. **`js/roster.js`:** give them a floor item in `ITEMS`.
 7. **`README.md`:** add them to the character table.
 
 ---

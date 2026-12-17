@@ -84,7 +84,7 @@ For "where is X / how do I change Y", see `docs/GUIDE.md`. It's the human-facing
 ## Objects
 
 - **Balls** (football, tennis ball, Poké Ball, tears, Isaac bomb) are never drawn by ChatGPT: `js/objects.js` paints them as spheres with the real pattern (`BALLS`), 16 spin frames at 2x detail.
-- **Other objects** (cap, sandal, cat, the floor items) come from the shared `objetos` atlas: sheets `images/objetos/sheet_O1.png` / `sheet_O2.png` (`docs/object-prompts.md`, its status table tracks which exist), plus the yogurt (`images/objetos/yogurt_sheet.png`, from the old roster).
+- **Other objects** come from the shared `objetos` atlas: `images/objetos/sheet_I1.png` (the 14 floor items) and `sheet_P1.png` (what the specials throw), both made 2026-12-17 (`docs/object-prompts.md`), plus the old yogurt. A `ROSTER_PROJ` entry with `obj: 'name'` draws `obj_name` when it exists, else its code `draw`.
   - `objects: true` in `tools/sprites.config.js`: no portraits, no size fit, no mirror colours. `size: { pose: ['w' | 'h', units] }` re-samples each figure at its in-game size; `hd: 2` doubles the detail.
   - Missing ones fall back to `OBJ_STANDIN` (code-drawn) through `objFrames(name, motion)`.
 
@@ -110,7 +110,7 @@ For "where is X / how do I change Y", see `docs/GUIDE.md`. It's the human-facing
 
 ## Testing (no test framework in the repo)
 
-The harness lives in `tools/test/` (`./run.sh atlas=id,id | supers | specials | matches`; results in `tools/test/out/`, git-ignored). It works like this:
+The harness lives in `tools/test/` (`./run.sh atlas=id,id | supers | specials | matches | items`; results in `tools/test/out/`, git-ignored). It works like this:
 - a copy of `index.html` with a scenario script, served by a threaded Python server with `request_queue_size = 128` (the default 5 drops script loads);
 - **give that page `<base href="/">`** if it isn't at the repo root. The game loads its atlases and stage strips by relative URL; when they 404 it silently falls back to code-drawn fighters, and every test still "passes". Assert `Object.keys(SPRITES).length === 15` (14 fighters + `objetos`) and `Object.keys(STAGE_IMG).length === 4` in every run;
 - headless Chrome loads `page.html#scenario`, calls `tick()` synchronously, then `render()`;

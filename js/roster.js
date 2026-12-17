@@ -61,7 +61,7 @@ Object.assign(SPECIALS, {
 BALLS.volley = { paint: p => { const a = p.map(Math.abs), i = a.indexOf(Math.max(...a)), s = [...a].sort((x, y) => y - x); return s[0] - s[1] < .05 ? [70, 64, 80] : [[244, 200, 40], [40, 96, 200], [246, 246, 240]][i]; }, gloss: .4 };
 const TOOLS = ['wrench', 'hammer', 'screwdriver'];
 const ROSTER_PROJ = {
-  vpn: { m: 'straight', vx: 4.2, y: -48, w: 16, h: 16, dmg: 8, draw(g, P, p) { // green shield with a padlock
+  vpn: { obj: 'shield', m: 'straight', vx: 4.2, y: -48, w: 16, h: 16, dmg: 8, draw(g, P, p) { // green shield with a padlock
     P.po([[-7, -8], [7, -8], [7, 1], [0, 8], [-7, 1]], '#30c060'); P.r(-6, -7, 12, 2, '#70f090');
     P.o(-3, -2, 6, 5, '#f4d040'); P.r(-2, -5, 1, 3, '#d8d8e0'); P.r(1, -5, 1, 3, '#d8d8e0'); P.r(-2, -6, 4, 1, '#d8d8e0');
   } },
@@ -71,20 +71,20 @@ const ROSTER_PROJ = {
     for (const x of [-6, 0, 6]) { const h = Math.round((16 + (x === 0 ? 4 : 0)) * k); P.o(x - 1, 11 - h, 3, h, '#9aa0ac'); P.r(x - 1, 11 - h, 1, h, '#e0e4ec'); }
     P.o(-8, 7, 17, 3, '#6a707c');
   } },
-  phone: { m: 'straight', vx: 4.6, y: -48, w: 10, h: 10, dmg: 8, spin: .35, draw(g, P, p) { flipPhone(P); } },
-  phoneLob: { m: 'lob', w: 10, h: 10, dmg: 9, spin: .3, draw(g, P, p) { flipPhone(P); } },
+  phone: { obj: 'flipphone', m: 'straight', vx: 4.6, y: -48, w: 10, h: 10, dmg: 8, spin: .35, draw(g, P, p) { flipPhone(P); } },
+  phoneLob: { obj: 'flipphone', m: 'lob', w: 10, h: 10, dmg: 9, spin: .3, draw(g, P, p) { flipPhone(P); } },
   coffee: { m: 'straight', vx: 3.2, y: -54, w: 22, h: 14, dmg: 9, life: 34, draw(g, P, p) { // a splash of hot coffee
     for (let i = 0; i < 9; i++) { const a = i * 2.4 + p.t * .2, r = 2 + (i % 4) * 2 + p.t * .08; P.c(Math.cos(a) * r, Math.sin(a) * r * .7, 4 - (i % 2), i % 3 ? '#6a3a1a' : '#a8683a'); }
     if (p.t % 6 < 3) P.r(-4, -10 - (p.t % 6), 1, 3, '#e8e8e8');
   } },
-  coffeeLob: { m: 'lob', w: 10, h: 12, dmg: 9, draw(g, P, p) { // takeaway cup
+  coffeeLob: { obj: 'cup', m: 'lob', w: 10, h: 12, dmg: 9, draw(g, P, p) { // takeaway cup
     P.po([[-4, -6], [4, -6], [3, 6], [-3, 6]], '#f4f0e6'); P.r(-4, -1, 8, 3, '#a8683a'); P.o(-5, -8, 10, 2, '#3a2a1e');
   } },
-  churro: { m: 'straight', vx: 4.4, y: -46, w: 18, h: 6, dmg: 7, spin: .3, draw(g, P, p) { // a sugared churro, spinning
+  churro: { obj: 'churro', m: 'straight', vx: 4.4, y: -46, w: 18, h: 6, dmg: 7, spin: .3, draw(g, P, p) { // a sugared churro, spinning
     const a = p.ang, dx = Math.cos(a) * 8, dy = Math.sin(a) * 8;
     P.l(-dx, -dy, dx, dy, 6, OUTL); P.l(-dx, -dy, dx, dy, 4, '#d8902a'); P.l(-dx * .8, -dy * .8 - 1, dx * .8, dy * .8 - 1, 1, '#f8d890');
   } },
-  porra: { m: 'arc', vx: 3.4, vy: -3.6, w: 16, h: 8, dmg: 8, spin: .25, draw(g, P, p) { // a thick porra
+  porra: { obj: 'porra', m: 'arc', vx: 3.4, vy: -3.6, w: 16, h: 8, dmg: 8, spin: .25, draw(g, P, p) { // a thick porra
     const a = p.ang, dx = Math.cos(a) * 9, dy = Math.sin(a) * 9;
     P.l(-dx, -dy, dx, dy, 8, OUTL); P.l(-dx, -dy, dx, dy, 6, '#c87a22'); P.l(-dx * .7, -dy * .7 - 1, dx * .7, dy * .7 - 1, 1, '#f0c070');
   } },
@@ -93,18 +93,18 @@ const ROSTER_PROJ = {
   clawd: { m: 'ground', vx: 2.6, w: 18, h: 14, dmg: 9, life: 220, draw(g, P, p) { clawd(P, p.t); } },
   clawdJump: { m: 'lob', w: 18, h: 14, dmg: 10, kd: 1, draw(g, P, p) { clawd(P, p.t); } },
   smash: null, tennis: null, // Max: the tennis balls already in fight.js
-  nappy: { m: 'drop', w: 14, h: 12, dmg: 10, stork: 1, draw(g, P, p) { nappy(P); } },
-  nappyThrow: { m: 'arc', vx: 3.6, vy: -3.4, w: 14, h: 12, dmg: 8, spin: .2, draw(g, P, p) { nappy(P); } },
-  invoice: { m: 'straight', vx: 2.8, y: -50, w: 14, h: 14, dmg: 6, hits: 2, wobble: 1, draw(g, P, p) { invoice(P, p.t); } },
-  invoiceDrop: { m: 'drop', w: 14, h: 14, dmg: 9, draw(g, P, p) { invoice(P, p.t); } },
-  drone: { m: 'straight', vx: 3.2, y: -54, w: 22, h: 10, dmg: 6, hits: 2, life: 160, draw(g, P, p) { drone(P, p.t); } },
+  nappy: { obj: 'nappy', m: 'drop', w: 14, h: 12, dmg: 10, stork: 1, draw(g, P, p) { nappy(P); } },
+  nappyThrow: { obj: 'nappy', m: 'arc', vx: 3.6, vy: -3.4, w: 14, h: 12, dmg: 8, spin: .2, draw(g, P, p) { nappy(P); } },
+  invoice: { obj: 'invoice', m: 'straight', vx: 2.8, y: -50, w: 14, h: 14, dmg: 6, hits: 2, wobble: 1, draw(g, P, p) { invoice(P, p.t); } },
+  invoiceDrop: { obj: 'invoice', m: 'drop', w: 14, h: 14, dmg: 9, draw(g, P, p) { invoice(P, p.t); } },
+  drone: { obj: 'minidrone', m: 'straight', vx: 3.2, y: -54, w: 22, h: 10, dmg: 6, hits: 2, life: 160, draw(g, P, p) { drone(P, p.t); } },
   droneDrop: { m: 'drop', w: 8, h: 10, dmg: 10, kd: 1, boom: 1, draw(g, P, p) { // a small bomb, the drone above
     P.c(0, 0, 9, OUTL); P.c(0, 0, 7, '#3a3a44'); P.r(-1, -6, 2, 2, '#9aa0ac'); if (p.t % 6 < 3) P.r(0, -8, 1, 1, '#ffd040');
   } },
-  tool: { m: 'arc', vx: 3.8, vy: -3.2, w: 16, h: 10, dmg: 8, spin: .35, draw(g, P, p) { tool(g, P, p); } },
-  toolLob: { m: 'lob', w: 16, h: 10, dmg: 9, spin: .3, draw(g, P, p) { tool(g, P, p); } },
-  rccar: { m: 'ground', vx: 4.8, w: 20, h: 10, dmg: 10, kd: 1, boom: 1, life: 200, draw(g, P, p) { rcCar(P, p.t); } },
-  rccarJump: { m: 'lob', w: 20, h: 10, dmg: 11, kd: 1, boom: 1, draw(g, P, p) { rcCar(P, p.t); } },
+  tool: { obj: 'tool', m: 'arc', vx: 3.8, vy: -3.2, w: 16, h: 10, dmg: 8, spin: .35, draw(g, P, p) { tool(g, P, p); } },
+  toolLob: { obj: 'tool', m: 'lob', w: 16, h: 10, dmg: 9, spin: .3, draw(g, P, p) { tool(g, P, p); } },
+  rccar: { obj: 'rccar', m: 'ground', vx: 4.8, w: 20, h: 10, dmg: 10, kd: 1, boom: 1, life: 200, draw(g, P, p) { rcCar(P, p.t); } },
+  rccarJump: { obj: 'rccar', m: 'lob', w: 20, h: 10, dmg: 11, kd: 1, boom: 1, draw(g, P, p) { rcCar(P, p.t); } },
 };
 function flipPhone(P) { P.o(-3, -6, 6, 12, '#3a3a48'); P.r(-2, -5, 4, 4, '#8ad0ff'); P.r(-3, 0, 6, 1, '#1a1a22'); for (let y = 2; y < 5; y += 2) P.r(-2, y, 4, 1, '#9aa0ac'); }
 function laserBolt(P) { P.r(-11, -2, 22, 4, '#ff3030'); P.r(-9, -1, 18, 2, '#ffd0d0'); P.r(-14, -1, 3, 2, '#a01818'); }
@@ -168,11 +168,16 @@ function rosterProjDraw(pr, g, sx, sy) {
   const d = ROSTER_PROJ[pr.type]; if (!d) return;
   const dir = Math.sign(pr.vx) || pr.owner.facing;
   objShadow(g, sx, pr.y, pr.w * .8);
-  if (pr.stork && pr.y < -150) { // the stork carries the nappy in
+  const st = pr.stork && pr.y < -150 && objFrame('obj_stork');
+  if (st) drawSprEx(g, st, sx, sy - 12, dir); // the stork carries the nappy in (objects atlas)
+  else if (pr.stork && pr.y < -150) { // the stork carries the nappy in
     const x = sx, y = sy - 10;
     g.fillStyle = OUTL; g.fillRect(x - 9, y - 6, 18, 6); g.fillStyle = '#ffffff'; g.fillRect(x - 8, y - 5, 16, 4);
     g.fillStyle = '#1a1a1a'; g.fillRect(x - 12 + ((pr.t >> 2) % 2) * 2, y - 8, 6, 2); g.fillRect(x + 6, y - 8, 6, 2); g.fillStyle = '#f08030'; g.fillRect(x + 8, y - 3, 6, 1);
   }
+  // the drawing from the objects atlas (sheet P1 / I1) when it exists, else the code drawing below
+  const on = d.obj === 'tool' ? (pr.tool || (pr.tool = pick(TOOLS))) : d.obj, fr = on && objFrame('obj_' + on);
+  if (fr) { drawSprEx(g, fr, sx, sy, dir, { rot: pr.ang + (d.wobble ? Math.sin(pr.t * .25) * .25 : 0) }); return; }
   g.save(); g.translate(sx, sy); d.draw(g, pen(g, dir), pr); g.restore();
 }
 

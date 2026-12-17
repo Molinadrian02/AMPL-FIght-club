@@ -438,33 +438,35 @@ class Proj {
   constructor(owner, type) {
     this.owner = owner; this.type = type; this.t = 0; this.dead = false; const f = owner.facing, s = owner.s;
     this.x = owner.x + f * 20 * s; this.y = -44 * s; this.vx = 0; this.vy = 0; this.g = 0; this.w = 12; this.h = 8; this.low = false;
-    if (type === 'chancla') { this.vx = f * 4.4; this.dmg = 8; this.hs = 18; this.w = 12; this.h = 8; this.y = -46 * s; }
-    if (type === 'smoke') { this.vx = f * 1.5; this.dmg = 7; this.hs = 34; this.w = 16; this.h = 14; this.y = -50 * s; this.life = 170; }
-    if (type === 'can') { this.vx = f * 3.3; this.vy = -3.6; this.g = .17; this.dmg = 8; this.hs = 18; this.w = 7; this.h = 7; this.y = -56 * s; }
-    if (type === 'sandal') { this.vx = f * 4.4; this.dmg = 8; this.hs = 18; this.w = 15; this.h = 9; this.y = -46 * s; }
+    // [OLD CHARS] if (type === 'chancla') { this.vx = f * 4.4; this.dmg = 8; this.hs = 18; this.w = 12; this.h = 8; this.y = -46 * s; }
+    // [OLD CHARS] if (type === 'smoke') { this.vx = f * 1.5; this.dmg = 7; this.hs = 34; this.w = 16; this.h = 14; this.y = -50 * s; this.life = 170; }
+    // [OLD CHARS] if (type === 'can') { this.vx = f * 3.3; this.vy = -3.6; this.g = .17; this.dmg = 8; this.hs = 18; this.w = 7; this.h = 7; this.y = -56 * s; }
+    // [OLD CHARS] if (type === 'sandal') { this.vx = f * 4.4; this.dmg = 8; this.hs = 18; this.w = 15; this.h = 9; this.y = -46 * s; }
     if (type === 'tennis') { this.vx = f * 6.2; this.dmg = 6; this.hs = 14; this.w = 8; this.h = 8; this.y = -58 * s; }
-    if (type === 'cap') { this.vx = f * 3.8; this.dmg = 8; this.hs = 18; this.w = 16; this.h = 10; this.y = -48 * s; }
-    if (type === 'ball') { this.x = owner.x + f * 22 * s; this.vx = f * 4; this.vy = -2.2; this.g = .12; this.dmg = 9; this.hs = 20; this.w = 14; this.h = 14; this.y = -18 * s; }
-    if (type === 'shout') { this.vx = f * 3.4; this.dmg = 8; this.hs = 24; this.w = 14; this.h = 30; this.y = -50 * s; }
-    if (type === 'cat') { this.vx = f * 4.2; this.dmg = 9; this.hs = 20; this.w = 22; this.h = 12; this.y = -42 * s; }
-    if (type === 'wave') { this.x = owner.x + f * 16 * s; this.vx = f * 3.6; this.y = -9; this.dmg = 10; this.hs = 22; this.w = 16; this.h = 14; this.low = true; this.kd = true; }
+    // [OLD CHARS] if (type === 'cap') { this.vx = f * 3.8; this.dmg = 8; this.hs = 18; this.w = 16; this.h = 10; this.y = -48 * s; }
+    // [OLD CHARS] if (type === 'ball') { this.x = owner.x + f * 22 * s; this.vx = f * 4; this.vy = -2.2; this.g = .12; this.dmg = 9; this.hs = 20; this.w = 14; this.h = 14; this.y = -18 * s; }
+    // [OLD CHARS] if (type === 'shout') { this.vx = f * 3.4; this.dmg = 8; this.hs = 24; this.w = 14; this.h = 30; this.y = -50 * s; }
+    // [OLD CHARS] if (type === 'cat') { this.vx = f * 4.2; this.dmg = 9; this.hs = 20; this.w = 22; this.h = 12; this.y = -42 * s; }
+    // [OLD CHARS] if (type === 'wave') { this.x = owner.x + f * 16 * s; this.vx = f * 3.6; this.y = -9; this.dmg = 10; this.hs = 22; this.w = 16; this.h = 14; this.low = true; this.kd = true; }
     // second specials (high = block it standing; hits = how many times it can hit; custom = Proj.update handles its hits)
-    if (type === 'lob') { // Peño's ¡VASELINA!: a football lobbed so it drops on the opponent
-      const T = 2 * 6.2 / .2, tx = owner.opp ? owner.opp.x : this.x + f * 150;
-      this.x = owner.x + f * 22 * s; this.y = -10; this.vy = -6.2; this.g = .2; this.vx = f * clamp(f * (tx - this.x) / T, 1, 5);
-      this.dmg = 9; this.hs = 20; this.w = 14; this.h = 14; this.high = true;
-    }
-    if (type === 'boomerang') { this.vx = f * 4.6; this.vx0 = this.vx; this.dmg = 7; this.hs = 16; this.w = 16; this.h = 10; this.y = -48 * s; this.hits = 2; this.life = 150; }
+    // [OLD CHARS] if (type === 'lob') { // Peño's ¡VASELINA!: a football lobbed so it drops on the opponent
+    // [OLD CHARS]      const T = 2 * 6.2 / .2, tx = owner.opp ? owner.opp.x : this.x + f * 150;
+    // [OLD CHARS]      this.x = owner.x + f * 22 * s; this.y = -10; this.vy = -6.2; this.g = .2; this.vx = f * clamp(f * (tx - this.x) / T, 1, 5);
+    // [OLD CHARS]      this.dmg = 9; this.hs = 20; this.w = 14; this.h = 14; this.high = true;
+    // [OLD CHARS] }
+    // [OLD CHARS] if (type === 'boomerang') { this.vx = f * 4.6; this.vx0 = this.vx; this.dmg = 7; this.hs = 16; this.w = 16; this.h = 10; this.y = -48 * s; this.hits = 2; this.life = 150; }
     if (type === 'smash') { this.y = -66 * s; this.vx = f * 5.4; this.vy = 2.6; this.g = .08; this.dmg = 7; this.hs = 16; this.w = 8; this.h = 8; }
-    if (type === 'homing') { this.vx = f * 1.8; this.vy = -5.4; this.dmg = 8; this.hs = 18; this.w = 15; this.h = 9; this.y = -60 * s; this.high = true; this.life = 120; }
-    if (type === 'objection') { this.vx = f * 3.2; this.dmg = 9; this.hs = 22; this.w = 46; this.h = 16; this.y = -50 * s; }
-    if (type === 'bomb') { this.x = owner.x + f * 34 * s; this.y = -7; this.dmg = 12; this.w = 12; this.h = 12; this.fuse = 90; this.custom = true; this.noClash = true; }
-    if (type === 'catPounce') { this.vx = f * 4.4; this.vy = -3; this.g = .17; this.dmg = 2.5; this.hs = 14; this.w = 20; this.h = 12; this.y = -44 * s; this.custom = true; }
+    // [OLD CHARS] if (type === 'homing') { this.vx = f * 1.8; this.vy = -5.4; this.dmg = 8; this.hs = 18; this.w = 15; this.h = 9; this.y = -60 * s; this.high = true; this.life = 120; }
+    // [OLD CHARS] if (type === 'objection') { this.vx = f * 3.2; this.dmg = 9; this.hs = 22; this.w = 46; this.h = 16; this.y = -50 * s; }
+    // [OLD CHARS] if (type === 'bomb') { this.x = owner.x + f * 34 * s; this.y = -7; this.dmg = 12; this.w = 12; this.h = 12; this.fuse = 90; this.custom = true; this.noClash = true; }
+    // [OLD CHARS] if (type === 'catPounce') { this.vx = f * 4.4; this.vy = -3; this.g = .17; this.dmg = 2.5; this.hs = 14; this.w = 20; this.h = 12; this.y = -44 * s; this.custom = true; }
     this.ang = 0; this.trail = []; this.hitCD = 0; // spin angle (balls), the last positions (motion trail), ticks before it can hit again
     if (type === 'item') itemProjInit(this, owner); // a thrown item (items.js)
     rosterProjInit(this, owner); // the fighters' own objects (roster.js)
   }
   box() { return { x: this.x - this.w / 2, y: this.y - this.h / 2, w: this.w, h: this.h }; }
+  // [OLD CHARS] the old group's projectiles (chancla, gorra, gato, bomba de Isaac, ¡PROTESTO!, balón…) can't be created
+  // any more (their lines above are commented out); their update / draw / sound branches below are left in place, unused.
   update(F) {
     this.t++; this.x += this.vx; this.vy += this.g; this.y += this.vy;
     if (BALL_R[this.type]) this.ang += clamp(this.vx / BALL_R[this.type], -.45, .45);

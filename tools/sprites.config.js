@@ -207,14 +207,22 @@ const SPRITE_CONFIG = {
   objetos: {
     objects: true, hd: 2,
     sheets: [
-      { src: 'images/objetos/sheet_O1.png', props: true, palette: 'O1', colors: 64, poses: ['obj_cap', 'obj_sandal', 'obj_cat_1', 'obj_cat_2'] },
-      { src: 'images/objetos/sheet_O2.png', props: true, palette: 'O2', colors: 64, poses: ['obj_dumbbell', 'obj_belt', 'obj_car', 'obj_laptop', 'obj_float', 'obj_firstaid', 'obj_book', 'obj_poop', 'obj_ration'] },
-      // the Greek yogurt (cut from the old roster's Marcos sheet F): floor item until the new items exist
+      // the 14 friends' floor items (ITEMS in js/roster.js) and the objects their specials throw (ROSTER_PROJ)
+      { src: 'images/objetos/sheet_I1.png', props: true, palette: 'I1', colors: 64, poses: ['obj_laptop', 'obj_dumbbell', 'obj_socks', 'skip', 'obj_spill', 'skip', 'obj_sandwich', 'obj_saber', 'obj_speaker', 'obj_helmet', 'obj_nappy', 'obj_letter', 'obj_minidrone', 'obj_toolbox', 'obj_cakeslice'] },
+      { src: 'images/objetos/sheet_P1.png', props: true, palette: 'P1', colors: 64, poses: ['obj_shield', 'obj_flipphone', 'obj_cup', 'obj_churro', 'obj_porra', 'obj_invoice', 'obj_wrench', 'obj_hammer', 'obj_screwdriver', 'obj_rccar', 'obj_stork'] },
+      // [OLD CHARS] the old group's object sheets (never made) and the Greek yogurt cut from the old Marcos sheet F
+      // { src: 'images/objetos/sheet_O1.png', props: true, palette: 'O1', colors: 64, poses: ['obj_cap', 'obj_sandal', 'obj_cat_1', 'obj_cat_2'] },
+      // { src: 'images/objetos/sheet_O2.png', props: true, palette: 'O2', colors: 64, poses: ['obj_dumbbell', 'obj_belt', 'obj_car', 'obj_laptop', 'obj_float', 'obj_firstaid', 'obj_book', 'obj_poop', 'obj_ration'] },
       { src: 'images/objetos/yogurt_sheet.png', props: true, palette: 'O3', colors: 32, poses: ['skip', 'skip', 'skip', 'skip', 'obj_yogurt', 'skip'] }],
     size: {
-      obj_cap: ['w', 18], obj_sandal: ['w', 16], obj_cat_1: ['w', 28], obj_cat_2: ['w', 24],
-      obj_dumbbell: ['w', 22], obj_belt: ['w', 20], obj_car: ['w', 26], obj_laptop: ['w', 20], obj_float: ['w', 30],
-      obj_firstaid: ['w', 18], obj_book: ['w', 16], obj_poop: ['w', 15], obj_ration: ['w', 18], obj_yogurt: ['h', 18],
+      obj_laptop: ['w', 20], obj_dumbbell: ['w', 22], obj_socks: ['h', 17], obj_spill: ['w', 22], obj_sandwich: ['w', 20],
+      obj_saber: ['w', 26], obj_speaker: ['h', 18], obj_helmet: ['w', 18], obj_nappy: ['w', 16], obj_letter: ['w', 16],
+      obj_minidrone: ['w', 20], obj_toolbox: ['w', 20], obj_cakeslice: ['w', 16],
+      obj_shield: ['h', 17], obj_flipphone: ['h', 13], obj_cup: ['h', 14], obj_churro: ['w', 18], obj_porra: ['w', 19],
+      obj_invoice: ['h', 15], obj_wrench: ['w', 19], obj_hammer: ['w', 18], obj_screwdriver: ['w', 17], obj_rccar: ['w', 22],
+      obj_stork: ['w', 34], obj_yogurt: ['h', 18],
+      // [OLD CHARS] obj_cap: ['w', 18], obj_sandal: ['w', 16], obj_cat_1: ['w', 28], obj_cat_2: ['w', 24], obj_belt: ['w', 20],
+      // obj_car: ['w', 26], obj_float: ['w', 30], obj_firstaid: ['w', 18], obj_book: ['w', 16], obj_poop: ['w', 15], obj_ration: ['w', 18],
     },
   },
 };

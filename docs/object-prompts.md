@@ -1,22 +1,21 @@
-# Prompts for the object sheets (O1 and O2)
+# Prompts for the object sheets (I1 and P1)
 
 The game shows small objects:
-- **Thrown in the specials:** Álvaro's cap, Carlottis's sandal, MadeverXP's cat.
-- **On the floor:** the items the friends in the crowd throw into the arena, which you can pick up and use on your opponent.
+- **Thrown in the specials:** the shield, phone, coffee cup, churros, tools, toy car…
+- **On the floor:** the items the friends in the crowd throw into the arena (one per friend), which you can pick up and use on your opponent.
 
 These two ChatGPT sheets give them the same pixel-art style as the fighters. Until a sheet exists, the game uses code-drawn stand-ins, so nothing breaks while you make them.
 
 **What the game draws itself (don't put it in the sheets):**
-- the balls: Peño's football, Bene's tennis ball, the Poké Ball, Manu's tears and the Isaac bomb. They're real shaded spheres that spin.
-- the flies around the poop, sparks, shadows and motion trails.
-- the Greek yogurt. Marcos's sheet F already has it.
+- the balls: Borja's volleyball and Max's tennis balls. They're real shaded spheres that spin.
+- the effects: sparks, shadows, motion trails, the laser, the coffee splash.
 
 ## Status
 
 | Sheet | File to make | Status |
 |---|---|---|
-| O1, the specials' objects | `images/objetos/sheet_O1.png` | ⏳ To do |
-| O2, the floor items | `images/objetos/sheet_O2.png` | ⏳ To do |
+| I1, the floor items | `images/objetos/sheet_I1.png` | ✅ 2026-12-17 (the socks came out as two figures: the green one is used) |
+| P1, the specials' objects | `images/objetos/sheet_P1.png` | ✅ 2026-12-17 |
 
 ## How to make each sheet
 
@@ -58,6 +57,49 @@ Then paste the sheet's list right below it.
 
 ---
 
+## Sheet I1: the floor items (13 objects, rows of 4 or 5)
+
+One per friend (`ITEMS` in `js/roster.js`). The volleyball is a code-drawn sphere, so it isn't here.
+
+**Attach:** any character sheet for the style, e.g. `images/sprites/jaime/sheet_A.png`.
+
+```
+1. obj_laptop: an open laptop seen in three-quarter view from the left, so the screen and the keyboard both show. Dark grey, the screen showing a green shield with a padlock.
+2. obj_dumbbell: a gym hand dumbbell lying horizontally, side view: a chrome handle with black hexagonal weights on both ends.
+3. obj_socks: a pair of crazy striped socks, one green and white, one pink and white, lying side by side.
+4. obj_spill: a puddle of spilled black coffee on the floor seen from a low side angle, flat and wide, with a few drops around it.
+5. obj_sandwich: a long Spanish baguette sandwich (bocadillo) seen from the side, with ham and lettuce peeking out.
+6. obj_saber: a toy lightsaber lying horizontally, black and silver hilt on the left, glowing blue blade pointing RIGHT.
+7. obj_speaker: a black guitar amplifier speaker box seen from the front, two round speaker cones, a red lightning bolt on the top corner.
+8. obj_helmet: a red and white Formula 1 racing helmet seen from the side, facing RIGHT, with a dark visor.
+9. obj_nappy: a dirty baby nappy (diaper), white with a light blue waistband and a brown stain.
+10. obj_letter: an official white envelope with a red government seal stamp and a little window, slightly turned.
+11. obj_minidrone: a small black quadcopter drone seen from the side, four propellers on top, a tiny red light at the front.
+12. obj_toolbox: a red metal toolbox with a handle on top, closed, seen from the side.
+13. obj_cakeslice: a triangular slice of pink and white birthday cake with a candle on top, seen from the side.
+```
+
+## Sheet P1: the specials' objects (11 objects, rows of 4)
+
+What the specials throw (`ROSTER_PROJ` in `js/roster.js`). The game still draws the effects (the coffee splash, the steel bars, the laser, the Claude Code creature, the bomb).
+
+**Attach:** any character sheet for the style, e.g. `images/sprites/jaime/sheet_A.png`.
+
+```
+1. obj_shield: a green heater shield seen from the front with a golden padlock in the middle.
+2. obj_flipphone: an old dark grey flip phone, open, seen from the front: small blue screen at the top, keypad at the bottom.
+3. obj_cup: a white takeaway coffee cup with a dark lid and a brown cardboard sleeve, standing upright.
+4. obj_churro: one long straight sugared churro lying horizontally, golden brown with ridges and sugar.
+5. obj_porra: one thick porra (a big fat fried dough stick) lying horizontally, golden brown.
+6. obj_invoice: a single white paper invoice sheet seen from the front, grey text lines, a green and a red total at the bottom.
+7. obj_wrench: a steel adjustable wrench lying horizontally, jaws pointing RIGHT.
+8. obj_hammer: a hammer lying horizontally, wooden handle on the left, steel head on the RIGHT.
+9. obj_screwdriver: a screwdriver lying horizontally, yellow handle on the left, steel tip pointing RIGHT.
+10. obj_rccar: a small blue remote-control toy car, side view facing RIGHT, chunky black wheels, a short antenna, no logos or brand text.
+11. obj_stork: a white stork flying to the RIGHT, wings spread, seen from the side, carrying a white bundle hanging from its orange beak.
+```
+
+<!-- [OLD CHARS] the old group's object sheets (O1 specials, O2 floor items):
 ## Sheet O1: the specials' objects (4 objects, one row)
 
 **Attach:**
@@ -88,13 +130,15 @@ Then paste the sheet's list right below it.
 9. obj_ration: an army field ration pack: an olive-green sealed box with a black stencil-style label and a small fold-out flap.
 ```
 
+-->
+
 ---
 
 ## Checklist
 
 - [ ] The background is pure magenta `#FF00FF`, flat everywhere, with no checkerboard, gradient, floor or shadow.
 - [ ] The objects are in the listed order, complete, and none touches another.
-- [ ] The cap, the car and the float face **right**; the sandal's toes point right.
-- [ ] No people, hands, effects or shadows. No text except "CÓDIGO PENAL" on the book.
+- [ ] The helmet, the saber, the tools, the toy car and the stork face **right**.
+- [ ] No people, hands, effects or shadows. No text.
 
 If one object keeps failing, generate the rest without it and tell me which one is missing. The game keeps that object's stand-in.
