@@ -266,21 +266,25 @@ addSuper('beatriz', '¡PLANTA CARNÍVORA!', function* (S, a, v, d) {
 // Arsany: the Sphinx rises out of the ground and runs the opponent over
 // [OLD SUPER: ESFINGE] until 2026-12-17 (sheet in images/sprites/arsany/old/sheet_F_sphinx.png):
 // addSuper('arsany', '¡ESFINGE!', (S, a, v, d) => superRunOver(S, a, v, d, { kind: 'sphinx', say: '¡DESDE EGIPTO!', rise: true, speed: 7, reach: 40, col: '#f0c060' }));
-// Arsany: turns into a winged pharaoh, takes off and dives onto the opponent (sheet F: super_1 concentrating,
-// super_2 pharaoh with wings spread, super_3 diving, super_4 landed with crook and flail)
+// Arsany: struck by lightning, he turns into a winged pharaoh with Thor's axe (ALL FATHERS), takes off and dives onto
+// the opponent, bringing a bolt down on him (sheet F: super_1 concentrating, super_2 pharaoh with wings spread and the
+// axe raised, super_3 diving axe first, super_4 landed with the axe on his shoulder; bolts are code-drawn: PROP_DRAW.bolt)
 addSuper('arsany', '¡FARAÓN!', function* (S, a, v, d) {
   S.set(a, { pose: 'super_1|victory_2', jitter: 1 }); S.say(a.x, -100, '¡PODER DE RA!', '#f0c060');
   for (let i = 0; i < 36; i++) { if (i % 9 === 0) { sfx('hitL'); shake(2, 4); } yield; }
-  flash(5, '#ffe080'); S.poof(a.x, -44); sfx('shock');
-  S.set(a, { pose: 'super_2|victory_1', fbTint: ['#f0c060', .35] }); S.say(a.x, -118, '¡EL FARAÓN!', '#f0c060');
-  for (let i = 0; i < 44; i++) { a.ov.dy = -Math.abs(Math.sin(i * .2)) * 3; yield; }
+  const bolt = (x, life = 12) => { S.prop({ kind: 'bolt', x, h: 260, life, seed: rndi(0, 999) }); sfx('shock'); flash(3, '#c8e8ff'); shake(5, 10); };
+  bolt(a.x, 16); yield* S.wait(4); // the lightning strikes him: he comes out as the pharaoh with Thor's axe
+  flash(5, '#ffe080'); S.poof(a.x, -44);
+  S.set(a, { pose: 'super_2|victory_1', fbTint: ['#f0c060', .35] }); S.say(a.x, -118, 'ALL FATHERS', '#ffe060');
+  // [ONE SLOGAN] S.say(a.x, -118, '¡EL FARAÓN!', '#f0c060');
+  for (let i = 0; i < 50; i++) { a.ov.dy = -Math.abs(Math.sin(i * .2)) * 3; if (i % 16 === 8) bolt(a.x + rnd(-90, 90), 8); yield; }
   sfx('jump'); // take off
   for (let i = 1; i <= 18; i++) { a.ov.dy = -80 * easeOut(i / 18); if (i % 3 === 0) S.F.dust(a.x, 2); yield; }
   yield* S.wait(10);
   const [lo, hi] = S.bounds(), x1 = clamp(v.x - d * 22, lo, hi), dx = x1 - a.x;
   S.set(a, { pose: 'super_3|jump_kick', fbTint: ['#f0c060', .35], dy: -80 }); sfx('dash'); // the dive
   for (let i = 1; i <= 16; i++) { const k = easeIn(i / 16); a.ov.dx = dx * k; a.ov.dy = -80 + 56 * k; if (i % 2 === 0) S.emit('speed', a.x + a.ov.dx - d * 40, a.ov.dy + rnd(-30, -6), -d * 6, 0, 8); yield; }
-  S.boom(v.x, -34, true); flash(4, '#ffe080'); shake(12, 24);
+  bolt(v.x, 14); S.boom(v.x, -34, true); flash(4, '#ffe080'); shake(12, 24); // the axe brings the lightning down on him
   S.finish(d * 9, -9.5);
   a.x = x1; S.set(a, { pose: 'super_4|victory_2', fbTint: ['#f0c060', .35] }); S.F.dust(a.x, 10); sfx('fall');
   yield* S.wait(24);
@@ -378,6 +382,14 @@ Object.assign(PROP_CENTRED, { coin: 1, matcha: 1 });
 // sizes of the sheet F props in game units (['w' | 'h', n] = resized to that width / height); missing ones are code-drawn
 Object.assign(PROP_SIZE, { container: ['w', 120], chair: ['h', 62], sphinx: ['w', 170], robodog: ['h', 50], robodog_2: ['h', 50], bmw: ['w', 240], duck: ['h', 120], duck_2: ['h', 97], cake: ['w', 70] });
 Object.assign(PROP_DRAW, {
+  // a lightning bolt from the sky down to (0, 0): p.h tall, its zigzag changes every 2 ticks (Arsany's ALL FATHERS)
+  bolt(g, f, p) {
+    let s = (Math.floor(p.t / 2) + 1) * 9301 + (p.seed || 0); const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    const pts = [[0, -p.h]]; for (let y = -p.h + 14; y < 0; y += 10 + r() * 10) pts.push([Math.round((r() - .5) * 22), Math.round(y)]); pts.push([0, 0]);
+    const seg = (w, c) => { g.fillStyle = c; for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)); for (let k = 0; k <= n; k++) g.fillRect(Math.round(x0 + (x1 - x0) * k / n) - (w >> 1), Math.round(y0 + (y1 - y0) * k / n) - (w >> 1), w, w); } };
+    seg(5, '#1a2a6a'); seg(3, '#6ac8ff'); seg(1, '#ffffff');
+    if (p.t < 4) { g.fillStyle = 'rgba(200,232,255,.7)'; g.fillRect(-10, -4, 20, 4); }
+  },
   container(g, f) { // a blue Docker shipping container
     const P = pen(g, f);
     P.o(-50, -56, 100, 56, '#2a7ae0'); for (let x = -46; x < 48; x += 8) P.r(x, -52, 2, 48, '#1a5ab0');

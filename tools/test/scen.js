@@ -33,7 +33,7 @@
         go(new VersusScene({ mode: '2p', p1: id, p2: ROSTER[(ROSTER.indexOf(id) + 1) % ROSTER.length], stage: r % 4 })); const F = SCN.fight;
         for (let i = 0; i < 900 && F.phase !== 'fight'; i++) tick();
         F.p.meter = 100; F.startSuper(F.p);
-        for (let t = 0, n = 0; t < 520 && n < COLS; t++) { tick(); if (t > 60 && t % 14 === 0) { render(); sg.drawImage(cv, n * FW, r * FH, FW, FH); n++; } }
+        for (let t = 0, n = 0; t < 520 && n < COLS; t++) { tick(); if (t > 56 && t % 12 === 0) { render(); sg.drawImage(cv, n * FW, r * FH, FW, FH); n++; } }
       });
       await post('super1', { png: sheet.toDataURL() });
     }

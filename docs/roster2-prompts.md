@@ -18,7 +18,7 @@ Base sheets A–E are the same for everyone. Sheet D's `special_1..3` use the SP
 | Borja | `borja` | volleyball spike | his office chair rolls in from behind and hooks the rival |
 | Mario | `mario` | bars rise from the floor and hit | pulls out a laptop and fires cryptocoins at the rival |
 | Beatriz | `beatriz` | throws a flip phone | Mario Bros piranha plant |
-| Arsany | `arsany` | throws hot coffee in the face | turns into a winged pharaoh and dives onto the rival (until 2026-12-17: the Sphinx ran him over) |
+| Arsany | `arsany` | throws hot coffee in the face | is struck by lightning, turns into a winged pharaoh with Thor's axe ("ALL FATHERS") and dives onto the rival (until 2026-12-17: the Sphinx ran him over) |
 | Mido (Mohamed) | `mido` | throws churros / porras | grows giant and stomps |
 | Arturo | `arturo` | R2-D2 shoots a laser (R2-D2 is always with him) | summons a robot dog that attacks |
 | Alejandro | `al` | the Claude Code mascot appears and attacks | Freddy from FNAF appears and attacks |
@@ -152,6 +152,7 @@ One new ChatGPT chat per fighter. Attach `images/sprites/<id>/sheet_A.png`, past
 ```
 ### Arsany: ¡FARAÓN!
 <!-- [OLD SUPER: ESFINGE] until 2026-12-17: 1. super_1: Arsany raising both arms toward the sky, as if summoning something. 2. prop_sphinx: a big stone Egyptian sphinx (lion body, pharaoh head with a blue and gold striped headdress) lying down, seen from the side, facing right. (images/sprites/arsany/old/sheet_F_sphinx.png) -->
+Second version (2026-12-17), made by uploading the first sheet and asking ChatGPT to redraw it with Thor's battle axe (a big Norse battle axe with a wide steel blade, a hammer head on the back and a leather-wrapped handle) instead of the crook and flail in figures 2-4: 2 axe raised, 3 diving axe first, 4 axe on the shoulder. The crook version is in `images/sprites/arsany/old/sheet_F_pharaoh_crook.png`. Lightning is code-drawn.
 ```
 1. super_1: Arsany in his normal clothes (red polo shirt, blue jeans, white trainers), standing with both palms pressed together in front of his chest, eyes closed, concentrating, hands NOT above the head.
 2. super_2: Arsany transformed into an Egyptian pharaoh: blue and gold striped nemes headdress, wide golden collar on the chest, gold arm bands, white linen kilt with a golden belt, golden sandals, and huge golden feathered wings spread wide from his back. Same face and beard. Standing proudly, holding a golden crook in the front hand.
