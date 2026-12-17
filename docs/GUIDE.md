@@ -197,7 +197,7 @@ What happens after the match (rematch / pick fighters / main menu): `VersusScene
 
 The engine is in `js/supers.js`; each fighter's super script is in `js/roster.js` (`addSuper(id, name, script)`). Shared scripts: `superRunOver` (something runs the opponent over) and `superDrop` (something falls on them, or with `held: true` is thrown from the hands).
 
-- **Bar speed:** `SUPER_CHARGE` at the top: higher fills faster. The amounts gained per hit are in `Fight.hit()` and `Fight.gain()` (`js/fight.js`). It's once per match: see `canSuper` in `js/fight.js`.
+- **Bar speed:** `SUPER_CHARGE` at the top: higher fills faster. The amounts gained per hit are in `Fight.hit()` and `Fight.gain()` (`js/fight.js`). The damage is `SUPER_DMG` (45): a K.O. only if the opponent has that much life or less, otherwise a knockdown, and the script is cut `SUPER_TAIL` ticks later. The bar empties and can fill again, so there can be several supers per match (`canSuper` in `js/fight.js`; the old once-per-match lines are commented `[ONCE PER MATCH]`).
 - **Super name and script per fighter:** `addSuper` in `js/roster.js` (fills `SUPERS`). Each script is a `function*` (one step per tick) that moves the fighters and props and ends with `S.finish(...)`, which knocks the opponent out. Helpers inside a script:
 
   | Helper | What it does |

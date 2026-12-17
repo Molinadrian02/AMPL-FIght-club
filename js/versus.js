@@ -260,7 +260,8 @@ function drawMoveList(g, F) {
     const sp = f.moves.special, s2 = f.moves.special2;
     if (sp) row('ESPECIAL  ·  ↓↘→ + PUÑO', sp.pop || sp.name || '');
     if (s2) row('↓ + ESPECIAL  ·  ↓↙← + PUÑO', s2.pop || s2.name || '');
-    if (f.moves.super) row('SUPER  ·  BARRA LLENA, UNA VEZ', f.moves.super.name);
+    // [ONCE PER MATCH] if (f.moves.super) row('SUPER  ·  BARRA LLENA, UNA VEZ', f.moves.super.name);
+    if (f.moves.super) row('SUPER  ·  BARRA LLENA, QUITA 45', f.moves.super.name);
   });
   centerTiny(g, 'ENTER / ESC: VOLVER', 214, '#8a80b0');
 }

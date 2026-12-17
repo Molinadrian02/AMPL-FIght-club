@@ -27,17 +27,36 @@
       });
       await post('atlas', { png: c.toDataURL() });
     }
-    if (mode === 'supers') { // every super from the start of a round: it must K.O. and give the round to the attacker
+    if (mode.startsWith('super1=')) { // a super from full life (no K.O.), frame by frame until the opponent is back up
+      const ids = mode.split('=')[1].split(','), FW = 200, FH = 112, COLS = 12, sheet = document.createElement('canvas'); sheet.width = FW * COLS; sheet.height = FH * ids.length; const sg = sheet.getContext('2d');
+      ids.forEach((id, r) => {
+        go(new VersusScene({ mode: '2p', p1: id, p2: ROSTER[(ROSTER.indexOf(id) + 1) % ROSTER.length], stage: r % 4 })); const F = SCN.fight;
+        for (let i = 0; i < 900 && F.phase !== 'fight'; i++) tick();
+        F.p.meter = 100; F.startSuper(F.p);
+        for (let t = 0, n = 0; t < 520 && n < COLS; t++) { tick(); if (t > 100 && t % 25 === 0) { render(); sg.drawImage(cv, n * FW, r * FH, FW, FH); n++; } }
+      });
+      await post('super1', { png: sheet.toDataURL() });
+    }
+    if (mode === 'supers') { // every super 3 times in a round: 45 life each, the third K.O.s and gives the round to the attacker
       const FW = 200, FH = 112, COLS = 10, sheet = document.createElement('canvas'); sheet.width = FW * COLS; sheet.height = FH * ROSTER.length; const sg = sheet.getContext('2d');
       R.supers = {};
       for (let r = 0; r < ROSTER.length; r++) {
         const id = ROSTER[r], opp = ROSTER[(r + 1) % ROSTER.length];
         go(new VersusScene({ mode: '2p', p1: id, p2: opp, stage: r % 4 })); const F = SCN.fight;
         for (let i = 0; i < 900 && F.phase !== 'fight'; i++) tick();
-        F.p.meter = 100; F.startSuper(F.p);
+        // two supers from a full bar (100 -> 55 -> 10): knockdowns, no K.O., the fight goes on and the bar can fill again
+        const hps = [];
+        for (let k = 0; k < 2; k++) {
+          for (let i = 0; i < 600 && !F.p.canSuper(F); i++) { F.p.meter = 100; tick(); }
+          F.startSuper(F.p); let i = 0; for (; i < 1400 && (F.sup || F.cutin || F.e.state !== 'idle' && F.e.state !== 'walk' && F.e.state !== 'crouch'); i++) tick();
+          hps.push(Math.round(F.e.hp), F.phase, i);
+        }
+        // the third one K.O.s: the round goes to the attacker
+        for (let i = 0; i < 600 && !F.p.canSuper(F); i++) { F.p.meter = 100; tick(); }
+        F.startSuper(F.p);
         let n = 0, t = 0;
         for (; t < 1400 && F.wins[0] + F.wins[1] === 0; t++) { tick(); if (t % 30 === 0 && n < COLS) { render(); sg.drawImage(cv, n * FW, r * FH, FW, FH); n++; } }
-        R.supers[id] = { ok: F.wins[0] === 1 && F.wins[1] === 0, ticks: t, name: SUPERS[id] && SUPERS[id].name };
+        R.supers[id] = { ok: hps[0] === 55 && hps[1] === 'fight' && hps[3] === 10 && hps[4] === 'fight' && F.wins[0] === 1 && F.wins[1] === 0, hps, ticks: t, name: SUPERS[id] && SUPERS[id].name };
       }
       await post('supers', { png: sheet.toDataURL() });
     }

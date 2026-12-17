@@ -17,7 +17,8 @@ For "where is X / how do I change Y", see `docs/GUIDE.md`. It's the human-facing
   - "Mohamed" in Ataques.ods is Mido; "Alejandro" is the id `al`.
   - A match goes to 3 round wins.
   - Everyone has 100 HP, including the CPU. The first-aid item heals, but never above 100.
-  - Each fighter's super is once per match and an instant K.O.
+  - Each fighter's super takes 45 life (`SUPER_DMG`), a K.O. only if that empties the bar, and can be charged again (several per match) (2026-12-17; it used to be once per match and an instant K.O.).
+  - Every K.O. gives the round to someone (`Fight.update` K.O.s anyone left at 0 life, a K.O. as time runs out counts, and a round never hangs).
   - Pad layout (PlayStation names): □ punch, ✕ kick, △ special, ○ super, L2 jump, R2 crouch. In menus ✕ confirms and ○ goes back. It's a console pad, not an arcade stick: the left stick / d-pad moves, ↑ jumps, ↓ crouches (L2 / R2 too, unless an attack takes them). Each player can rebind the attacks + pause in CONFIGURAR MANDO (`PAD_MAP` in core.js, `PadConfigScene` in story.js); movement and menu ✕ / ○ stay fixed.
   - Combinations (no extra buttons): ↓ + △ second special (or ↓↙← + □), □ + ✕ up close throw, □ □ ✕ chain ending in ¡REMATE!, → → / ← ← dash, ↓ + ✕ in the air dive kick. The move list is in the pause menu (MOVIMIENTOS).
   - Floor items: crouch on one to pick it up, □ to use it. Each friend has one, thrown in only by that friend from the crowd. OBJETOS: SÍ / NO in the menus.
@@ -122,7 +123,7 @@ The harness lives in `tools/test/` (`./run.sh atlas=id,id | supers | specials | 
 - Syntax check without node: `/System/Library/Frameworks/JavaScriptCore.framework/Versions/Current/Helpers/jsc -e "checkSyntax('js/x.js')"`.
 - macOS has no `timeout`: use `perl -e 'alarm 40; exec @ARGV' …`. No PIL either: `sips` for crops/scaling (its `--cropOffset` behaves oddly).
 - Before committing:
-  - all 14 supers end in a K.O. with the round going to the attacker;
+  - all 14 supers take 45 life from a full bar without a K.O. and the fight goes on, and K.O. an opponent at 45 or less with the round going to the attacker;
   - 14 full matches (3 wins) end with the post-match menu;
   - the select screen and HUD look right;
   - no console errors.

@@ -2,6 +2,8 @@
 
 Estado a 17/12/2026. El juego ya funciona con los 14 luchadores: tienen todas sus poses (hojas A–F), un especial y un especial 2 cada uno, y un súper. Las 14 partidas de prueba (CPU contra CPU, a 3 rondas) terminan bien y no hay errores. Lo que falta, de más a menos importante:
 
+✅ **Súper recargable** (17/12/2026): quita 45 de vida (`SUPER_DMG` en `js/supers.js`) y solo deja K.O. si al rival le quedaba eso o menos; la barra se vacía y se vuelve a cargar (`SUPER_CHARGE` 1.4, más o menos uno por ronda). Todo K.O. da la ronda a alguien, también un K.O. justo al acabar el tiempo.
+
 ✅ **Max rediseñado** (17/12/2026): gafas redondas, barba, camiseta azul marino, vaqueros y zapatillas. Sus 6 hojas A–F se rehicieron con ChatGPT a partir de `images/Fotos nuevas/Sprites/Max_sprite.png`. El diseño anterior (chaqueta de F1) está guardado en `images/sprites/max/old/`.
 
 ## 1. Súper

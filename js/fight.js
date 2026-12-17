@@ -93,8 +93,9 @@ class Fighter {
   }
   jump(dir) { this.setState('jump'); this.vy = JUMP_V; this.vx = dir * 2.3 * this.facing; this.y = -1; this.move = null; this.airAtk = false; sfx('jump'); }
   canBlock() { return ['idle', 'walk', 'crouch', 'blockstun'].includes(this.state) && this.y >= 0; }
-  // super: full bar, once per match, only while the round is being fought
-  canSuper(F) { return !!this.moves.super && !this.superUsed && this.meter >= 100 && F.phase === 'fight' && !F.sup && !F.cutin && this.opp.hp > 0; }
+  // super: full bar, only while the round is being fought; usable again every time the bar fills
+  // [ONCE PER MATCH] canSuper(F) { return !!this.moves.super && !this.superUsed && this.meter >= 100 && F.phase === 'fight' && !F.sup && !F.cutin && this.opp.hp > 0; }
+  canSuper(F) { return !!this.moves.super && this.meter >= 100 && F.phase === 'fight' && !F.sup && !F.cutin && this.opp.hp > 0; }
   update(F) {
     const c = this.ctrl; this.st++;
     if (this.flash > 0) this.flash--; if (this.inv > 0) this.inv--; if (this.projCD > 0) this.projCD--; if (this.comboShow > 0) this.comboShow--;
@@ -398,7 +399,7 @@ class AICtrl {
     if (o.state === 'idle' && o.st < 4 && dist < P.range + 6 && Math.random() < (P.punish || .3) * .6) { this.pr.punch = 1; this.pt = 4; return; }
     if (this.pt > 0) { this.pt--; if (this.h.up) this.h.up = 0; return; }
     const r = Math.random();
-    // super (once per match): sooner when losing
+    // super (whenever the bar is full): sooner when losing
     if (me.canSuper(F) && r < (me.hp < o.hp ? .12 : .04)) { this.pr.super = 1; return; }
     if (o.state === 'down' || o.state === 'getup') { this.h = { fwd: dist > 60 ? 1 : 0, back: 0, up: 0, down: 0 }; this.pt = 10; return; }
     // the second special, at its own distance (CPU_AI.special shares its chances with the first one)
@@ -670,7 +671,7 @@ class Fight {
       f.x = x; f.y = 0; f.vx = f.vy = 0; f.facing = fc; f.hp = f.hpShow = f.maxHp; f.setState('idle'); f.move = null; f.combo = 0; f.comboN = 0; f.inv = 0; f.flash = 0; f.stun = 0; f.projCD = 0; f.downKO = false; f.bounced = false; f.ov = null;
       f.held = null; f.fx = {}; f.grabbed = f.thrower = null;
     }
-    // the super bar carries over between rounds; the super itself is once per match
+    // the super bar carries over between rounds
     if (this.round === 1) for (const f of [this.p, this.e]) { f.meter = 0; f.superUsed = false; }
     this.projs = []; this.timer = 60 * 60; this.phase = 'intro'; this.pt = 0; this.koBy = null; this.result = null;
     this.items = []; this.itemT = rndi(ITEM_EVERY[0], ITEM_EVERY[1]); // the first item of the round comes 12–20 s in
@@ -689,7 +690,7 @@ class Fight {
   gain(f, n) { if (!f.superUsed) f.meter = Math.min(100, f.meter + n * SUPER_CHARGE); }
   // super: cut-in, then the fighter's cinematic (SuperScene) freezes the fight and ends in a K.O.
   startSuper(f) {
-    f.meter = 0; f.superUsed = true; f.comboN = 0; this.hitstop = 0; this.slow = 0;
+    f.meter = 0; /* [ONCE PER MATCH] f.superUsed = true; */ f.comboN = 0; this.hitstop = 0; this.slow = 0;
     this.sup = new SuperScene(this, f);
     this.cutin = { f, t: 0, name: f.moves.super.name }; sfx('super'); flash(3, '#fff');
     this.stage.react('super', f.x, f.side);
@@ -774,7 +775,7 @@ class Fight {
     for (let i = 0; i < 8; i++) this.smokePuff(x + rnd(-14, 14), y + rnd(-14, 6), true);
   }
   ko(att, def) {
-    if (this.phase !== 'fight') return;
+    if (this.phase !== 'fight' && this.phase !== 'timeup') return; // a K.O. right as time runs out still counts
     this.phase = 'ko'; this.pt = 0; this.koBy = att; this.slow = 70; this.hitstop = 20; def.setState('ko'); def.vy = -5.8; def.vx = att.facing * 2.8; def.y = -3; def.bounced = false;
     flash(6, '#fff'); sfx('ko'); shake(7, 24); this.stage.react('ko', def.x, att.side); setTimeout(() => sfx('crowd'), 400);
     announce('K O');
@@ -835,11 +836,13 @@ class Fight {
     for (const f of [P, E]) { if (f.hpShow > f.hp) { if (f.state !== 'hitstun' || f.hpShow - f.hp > 30) f.hpShow = Math.max(f.hp, f.hpShow - .6); } else f.hpShow = f.hp; }
     if (this.phase === 'fight' && (this.cpu ? [P] : [P, E]).some(f => f.hp < 25) && this.tick % 40 === 0) sfx('lowhp');
     this.updateParts();
+    // every K.O. gives the round to someone: a fighter left at 0 life without one (a stray path) is K.O.'d here
+    if ((this.phase === 'fight' || this.phase === 'timeup') && !this.sup && !this.result) for (const f of [P, E]) if (f.hp <= 0 && f.opp.hp > 0) { this.ko(f.opp, f); break; }
     // phase transitions
     if (this.phase === 'ko' || this.phase === 'timeup') {
       const settled = [P, E].every(f => !['knock', 'ko', 'attack', 'hitstun', 'super', 'jump'].includes(f.state) || f.state === 'down');
       if (this.phase === 'timeup' && this.pt === 1) { for (const f of [P, E]) if (f.state !== 'down') { f.setState('idle'); f.move = null; } }
-      if (this.pt > 90 && settled && !this.result && !this.sup) {
+      if (this.pt > 90 && (settled || this.pt > 400) && !this.result && !this.sup) { // pt > 400: never hang on a fighter stuck mid-move
         let w;
         if (this.phase === 'ko') w = this.koBy === P ? 0 : 1;
         else w = P.hp === E.hp ? -1 : P.hp > E.hp ? 0 : 1;
@@ -907,7 +910,7 @@ class Fight {
         const xx = side ? x0 + BW - 1 - i : x0 + i;
         g.fillStyle = col; g.fillRect(xx, BY, 1, BH); g.fillStyle = lt(col, .35); g.fillRect(xx, BY + 1, 1, 1); g.fillStyle = dk(col, .75); g.fillRect(xx, BY + BH - 2, 1, 2);
       }
-      // super meter (fills during the whole match; greyed out with USADO once the super is spent)
+      // super meter (fills during the whole match; empties when the super is used and fills again. USADO is left over from the once-per-match super)
       if (f.moves.super) {
         const MW = 100, MY = 21, mx0 = side ? W - XL - MW : XL, used = f.superUsed, mw = used ? 0 : Math.round(MW * f.meter / 100);
         g.fillStyle = OUTL; g.fillRect(mx0 - 1, MY - 1, MW + 2, 6); g.fillStyle = used ? '#2a2834' : '#10102a'; g.fillRect(mx0, MY, MW, 4);

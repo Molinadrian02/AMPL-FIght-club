@@ -1,6 +1,8 @@
 'use strict';
 // ============================================================
-//  SUPERS — each fighter's cinematic super move: an instant K.O., once per match.
+//  SUPERS — each fighter's cinematic super move. It takes SUPER_DMG of life (a K.O. only if that empties the bar)
+//  and can be used again every time the bar fills up.
+//  [ONCE PER MATCH] until 2026-12-17 it was an instant K.O., once per match.
 //  The blue bar fills while fighting (slower than before: SUPER_CHARGE). With it full, the super key
 //  starts a SuperScene: after the cut-in the fight freezes and the fighter's script (a generator)
 //  moves both fighters, spawns props and effects, and ends with the opponent K.O.
@@ -8,7 +10,10 @@
 //  'super_1|idle_1' falls back to idle_1 (optionally tinted) and props are drawn by code (PROP_DRAW). Each script
 //  places things from the real frames' sizes when they exist (spriteHas / frameOf).
 // ============================================================
-const SUPER_CHARGE = 1; // bar gained per hit (given or taken) is multiplied by this: a full bar takes most of a round
+// const SUPER_CHARGE = 1; // [ONCE PER MATCH] bar gained per hit (given or taken) is multiplied by this: a full bar takes most of a round
+const SUPER_CHARGE = 1.4; // bar gained per hit (given or taken) is multiplied by this: about one super per round
+const SUPER_DMG = 45; // life the super takes (everyone has 100)
+const SUPER_TAIL = 40; // ticks the script may keep posing the attacker after a hit that is not a K.O.
 const IDLE_LOOP = ['idle_1', 'idle_2', 'idle_3', 'idle_4'];
 const WALK_BACK = ['walk_back_1', 'walk_back_2', 'walk_back_3', 'walk_back_4', 'walk_back_5', 'walk_back_6'];
 
@@ -139,6 +144,7 @@ class SuperScene {
   update() {
     this.t++;
     if (this.co) { const r = this.co.next(); if (r.done) { this.co = null; this.done = true; } }
+    if (this.co && this.tailT != null && this.t - this.tailT > SUPER_TAIL) { this.co = null; this.done = true; } // not a K.O.: hand the fight back
     for (const p of this.props) { p.t++; p.vy += p.g; p.x += p.vx; p.y += p.vy; p.rot += p.va; if (p.update) p.update(p); }
     this.props = this.props.filter(p => !p.dead && !(p.life && p.t >= p.life));
     for (const q of this.fx) { q.t++; q.vy += q.g; q.x += q.vx; q.y += q.vy; }
@@ -167,12 +173,16 @@ class SuperScene {
   say(x, y, txt, col = '#ffd84a') { this.F.popup(x, y, txt, col); }
   poof(x, y = -40) { for (let i = 0; i < 12; i++) this.F.smokePuff(x + rnd(-16, 16), y + rnd(-30, 22), true); sfx('whoosh'); flash(2, '#ffffff'); }
   boom(x, y, big) { this.F.spark(x, y, big ? 'big' : 'hit'); sfx(big ? 'hitH' : 'hitM'); shake(big ? 7 : 3, big ? 16 : 6); }
-  // the opponent is K.O.: the round goes to the attacker, then the fight runs again (slow motion)
+  // the super lands: SUPER_DMG of life. If that empties the bar it's a K.O. and the round goes to the attacker
+  // (slow motion); otherwise the opponent is knocked down and the script ends soon (SUPER_TAIL). The fight runs again.
   finish(vx, vy) {
     const F = this.F, a = this.a, v = this.v;
-    v.ov = null; v.hp = 0; v.stun = 0; v.setState('idle');
+    v.ov = null; v.stun = 0; v.setState('idle');
     if (a.state === 'super') a.setState('idle');
-    F.ko(a, v);
+    v.hp = Math.max(0, v.hp - SUPER_DMG); v.flash = 6;
+    F.popup(v.x, -90, '-' + SUPER_DMG, '#ff5a3a');
+    if (v.hp <= 0) F.ko(a, v);
+    else { v.setState('knock'); v.move = null; this.tailT = this.t; F.stage.react('hit', v.x, a.side); }
     v.vx = vx; v.vy = vy; v.y = Math.min(v.y, -3); v.bounced = false;
     this.freeze = false; this.koed = true;
   }
