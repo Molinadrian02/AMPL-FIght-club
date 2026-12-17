@@ -43,6 +43,7 @@ For "where is X / how do I change Y", see `docs/GUIDE.md`. It's the human-facing
 | `js/supers.js` | `SUPER_CHARGE`, `SUPERS` (one generator script per fighter), `SuperScene`, props (`PROP_SIZE`, `PROP_DRAW` stand-ins) |
 | `js/story.js` | scene helpers `go`/`goFade`, `GAME` + difficulty, `STAGES`, `TitleScene`, `ControlsScene`, menu option helpers; the story mode is commented out |
 | `js/versus.js` | `ROSTER`, `CPU_AI`, `SelectScene`, `VersusScene` (fight scene, pause / post-match menus) |
+| `js/tournament.js` | tournament mode: `TOURNEY` (saved in localStorage), `tourneyNew` (bracket + byes), `TourneySetupScene`, `TourneyScene` (bracket, champion). Fights are `VersusScene` with `cfg.tourney`; CPU vs CPU = mode `'cpucpu'` (`Fight` option `ai1`) |
 | `js/main.js` | fixed 60 Hz loop (`tick`/`render`), dev hashes `#cpu #2p #fight=N #fight2p=N` |
 | `tools/` | sprite pipeline: `sprites.config.js` (which figure is which pose), `sprite-cutter.html` (runs in Chrome), `build_sprites.py`; stage pipeline: `stages.config.js`, `stage-cutter.html`, `build_stages.py` |
 
@@ -111,7 +112,7 @@ For "where is X / how do I change Y", see `docs/GUIDE.md`. It's the human-facing
 
 ## Testing (no test framework in the repo)
 
-The harness lives in `tools/test/` (`./run.sh atlas=id,id | supers | specials | matches | items`; results in `tools/test/out/`, git-ignored). It works like this:
+The harness lives in `tools/test/` (`./run.sh atlas=id,id | supers | specials | matches | items | tourney`; results in `tools/test/out/`, git-ignored). It works like this:
 - a copy of `index.html` with a scenario script, served by a threaded Python server with `request_queue_size = 128` (the default 5 drops script loads);
 - **give that page `<base href="/">`** if it isn't at the repo root. The game loads its atlases and stage strips by relative URL; when they 404 it silently falls back to code-drawn fighters, and every test still "passes". Assert `Object.keys(SPRITES).length === 15` (14 fighters + `objetos`) and `Object.keys(STAGE_IMG).length === 4` in every run;
 - headless Chrome loads `page.html#scenario`, calls `tick()` synchronously, then `render()`;

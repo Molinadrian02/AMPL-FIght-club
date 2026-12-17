@@ -85,6 +85,36 @@
         if (r === 3) { render(); await post('match', { png: cv.toDataURL() }); }
       }
     }
+    if (mode === 'tourney') { // a whole 14-fighter tournament, all CPU, through the real scenes (setup, bracket, fights, champion)
+      const shots = [], snap = () => { render(); const c = document.createElement('canvas'); c.width = cv.width; c.height = cv.height; c.getContext('2d').drawImage(cv, 0, 0); shots.push(c); };
+      const press = a => { Input.pressed[a] = true; tick(); };
+      const until = (f, n = 600) => { for (let i = 0; i < n && !f(); i++) tick(); return f(); };
+      localStorage.removeItem('ampl_torneo'); TOURNEY = null;
+      go(new TitleScene()); until(() => false, 20); press('start'); for (let k = 0; k < 2; k++) press('down');
+      R.titleItem = SCN.items[SCN.sel]; snap(); press('start'); until(() => SCN instanceof TourneySetupScene); until(() => false, 30);
+      press('special'); // everyone JUGADOR -> CPU
+      R.setupAll = Object.values(SCN.ents).join(''); snap();
+      SCN.cur = ROSTER.length; press('start'); until(() => SCN instanceof TourneyScene); until(() => false, 30); snap();
+      R.size = TOURNEY.size; R.byes = TOURNEY.rounds[0].filter(m => !m.b).length; R.played = []; R.modes = new Set();
+      for (let k = 0; k < 20 && !TOURNEY.champ; k++) {
+        press('start'); if (!until(() => SCN instanceof VersusScene)) { R.stuck = 'no fight ' + k; break; }
+        R.modes.add(SCN.cfg.mode); const c = SCN.cfg;
+        if (!until(() => SCN.post && SCN.post.t > 70, 60 * 60 * 12)) { R.stuck = 'no post ' + k; break; }
+        if (k === 0) snap();
+        R.played.push(c.p1 + ' v ' + c.p2 + ' -> ' + (SCN.post.w ? c.p2 : c.p1));
+        press('start'); if (!until(() => SCN instanceof TourneyScene)) { R.stuck = 'no bracket ' + k; break; }
+        until(() => false, 20); if (k === 5) snap();
+      }
+      R.modes = [...R.modes]; R.champ = TOURNEY && TOURNEY.champ; until(() => false, 120); snap();
+      // a 5-player mixed bracket (layout + who sits where), then the saved tournament after a "reload"
+      tourneyNew({ mario: 'h', borja: 'c', jaime: 'h', max: 'c', adri: 'h' }); go(new TourneyScene()); until(() => false, 30); snap();
+      R.small = { size: TOURNEY.size, r0: TOURNEY.rounds[0], next: tourneyNext() }; const nx = TOURNEY.rounds[R.small.next.r][R.small.next.m]; R.small.cfg = tourneyCfg(nx);
+      TOURNEY = null; R.reload = !!tourneyLoad() && TOURNEY.size === 8;
+      go(new TourneySetupScene()); until(() => false, 20); snap(); R.resumePrompt = SCN.resume === 0;
+      const sheet = document.createElement('canvas'); sheet.width = cv.width * 2; sheet.height = cv.height * Math.ceil(shots.length / 2); const sg = sheet.getContext('2d');
+      shots.forEach((c, i) => sg.drawImage(c, (i % 2) * cv.width, Math.floor(i / 2) * cv.height));
+      await post('tourney', { png: sheet.toDataURL() });
+    }
     if (mode === 'items') { // every floor item lying on the floor, in two screens
       const sheet = document.createElement('canvas'); sheet.width = cv.width; sheet.height = cv.height * 2; const sg = sheet.getContext('2d');
       const ids = Object.keys(ITEMS);

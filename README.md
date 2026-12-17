@@ -11,6 +11,8 @@ Abre http://localhost:8765 (también funciona abriendo `index.html` directamente
 
 **Modos:** `1 JUGADOR VS CPU` o `2 JUGADORES` → elegir luchadores → elegir escenario (o aleatorio) → gana el combate quien gane 3 rondas (de 3 a 5 rondas) → revancha / cambiar personajes / menú. Todos los luchadores tienen la misma vida (también la CPU).
 
+**Torneo:** `TORNEO` en el menú → cada luchador es `JUGADOR` (lo juega una persona; se pasan el mando), `CPU` o `FUERA` (PUÑO/ENTER cambia, ESPECIAL los cambia todos) → `¡EMPEZAR!` sortea un cuadro de eliminatorias (si no sois 2, 4, 8 o 16, algunos pasan directos a la segunda ronda) → cada combate en un escenario al azar, a 3 rondas → campeón. Dos jugadores: J1 a la izquierda y J2 a la derecha; contra la CPU el jugador va siempre a la izquierda. CPU contra CPU se puede ver o saltar desde la pausa (`SALTAR COMBATE`, ganador al azar). El torneo se guarda en el navegador: si cerráis la pestaña, `TORNEO` → `CONTINUAR TORNEO`.
+
 ### Teclado (dos jugadores en el mismo teclado)
 
 | Acción | Jugador 1 | Jugador 2 |
@@ -178,4 +180,5 @@ Guía para hacer cambios a mano (dónde están los sprites, golpes, rondas, mús
 - `js/supers.js` — los súpers: escena de cada personaje (guion, objetos y efectos)
 - `js/story.js` — título, controles, datos de escenarios (el modo historia está comentado)
 - `js/versus.js` — selección de personaje y escenario, combate 1P vs CPU / 2P, pausa y revancha
+- `js/tournament.js` — modo torneo: quién juega, cuadro de eliminatorias, campeón
 - `js/main.js` — bucle principal (60 Hz fijo). Atajos dev: `#cpu`, `#2p`, `#fight=0..3`, `#fight2p=0..3`

@@ -648,8 +648,11 @@ class Fight {
     this.p = new Fighter(o.p1Def, o.center - 60, 1, 0);
     this.e = new Fighter(o.p2Def, o.center + 60, -1, 1);
     this.p.opp = this.e; this.e.opp = this.p;
-    this.cpu = !!o.ai; this.tags = this.cpu ? ['J1', 'CPU'] : ['J1', 'J2'];
-    this.p.ctrl = new PadCtrl(this.p, this.cpu ? Input : Input.pl[0]);
+    // this.cpu = !!o.ai; this.tags = this.cpu ? ['J1', 'CPU'] : ['J1', 'J2']; // [BEFORE TORNEO] player 1 was always human
+    // o.ai1 (torneo, CPU vs CPU): player 1 is a CPU too
+    this.cpu = !!o.ai; this.cpu1 = !!(o.ai && o.ai1); this.tags = this.cpu1 ? ['CPU 1', 'CPU 2'] : this.cpu ? ['J1', 'CPU'] : ['J1', 'J2'];
+    if (this.cpu1) { this.p.ctrl = new AICtrl(this.p, o.ai1); this.p.dmgMul = o.ai1.dmg || 1; this.p.spd *= (o.ai1.speed || 1); }
+    else this.p.ctrl = new PadCtrl(this.p, this.cpu ? Input : Input.pl[0]);
     if (this.cpu) {
       this.e.ctrl = new AICtrl(this.e, o.ai);
       this.e.dmgMul = o.ai.dmg || 1; this.e.spd *= (o.ai.speed || 1); // everyone has 100 HP: the difficulty only changes how the CPU plays
@@ -663,6 +666,7 @@ class Fight {
     if (!this.cpu) return;
     const e = this.e; this.o.ai = ai; e.ctrl.p = ai; e.dmgMul = ai.dmg || 1;
     e.spd = 1.35 * (e.def.speed || 1) * (ai.speed || 1);
+    if (this.cpu1) { const p = this.p; this.o.ai1 = ai; p.ctrl.p = ai; p.dmgMul = ai.dmg || 1; p.spd = 1.35 * (p.def.speed || 1) * (ai.speed || 1); }
   }
   startRound() {
     const c = this.center;
@@ -849,7 +853,7 @@ class Fight {
         this.result = { w, perfect: w >= 0 && [P, E][w].hp >= [P, E][w].maxHp };
         this.stage.react('round', w >= 0 ? [P, E][w].x : this.center, w, this.result);
         if (w >= 0) { this.wins[w]++; const wf = [P, E][w]; if (wf.state !== 'down') wf.setState('win'); const lf = [P, E][1 - w]; if (this.phase === 'timeup' && lf.state !== 'down') lf.setState('idle'); }
-        if (w === 0 || (w === 1 && !this.cpu)) { playMusic(null); setTimeout(() => playMusic('victory'), 100); }
+        if (w === 0 || (w === 1 && !this.cpu) || this.cpu1) { playMusic(null); setTimeout(() => playMusic('victory'), 100); }
         if (this.result.perfect) announce('Perfecto');
         this.pt2 = 0;
       }

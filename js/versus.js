@@ -177,13 +177,18 @@ class VersusScene {
     if (this.world.cast) this.world.cast([c.p1, c.p2], true); // the crowd: the fighters who aren't fighting
     ambient(st.ambient !== undefined ? st.ambient : st.tod === 'rain' ? 'rain' : 'street');
     const [d1, d2] = defsFor(c.p1, c.p2);
-    this.fight = new Fight({ stage: this.world, center: ARENA_C, p1Def: d1, p2Def: d2, ai: c.mode === 'cpu' ? aiForChar(c.p2) : null, place: st.name, music: st.music, onEnd: w => this.endFight(w) });
+    // this.fight = new Fight({ stage: this.world, center: ARENA_C, p1Def: d1, p2Def: d2, ai: c.mode === 'cpu' ? aiForChar(c.p2) : null, place: st.name, music: st.music, onEnd: w => this.endFight(w) }); // [BEFORE TORNEO]
+    // mode 'cpucpu' (torneo only): both fighters are CPUs
+    const cc = c.mode === 'cpucpu';
+    this.fight = new Fight({ stage: this.world, center: ARENA_C, p1Def: d1, p2Def: d2, ai: c.mode === 'cpu' || cc ? aiForChar(c.p2) : null, ai1: cc ? aiForChar(c.p1) : null, place: st.name, music: st.music, onEnd: w => this.endFight(w) });
     this.camX = this.fight.camX; this.paused = false; this.pauseSel = 0; this.post = null;
-    this.pauseItems = c.mode === 'cpu' ? ['CONTINUAR', 'MOVIMIENTOS', 'DIFICULTAD', 'MÚSICA', 'OBJETOS', 'REINICIAR', 'ELEGIR PERSONAJES', 'SALIR AL MENÚ'] : ['CONTINUAR', 'MOVIMIENTOS', 'MÚSICA', 'OBJETOS', 'REINICIAR', 'ELEGIR PERSONAJES', 'SALIR AL MENÚ'];
+    if (c.tourney) this.pauseItems = ['CONTINUAR', 'MOVIMIENTOS'].concat(c.mode !== '2p' ? ['DIFICULTAD'] : [], ['MÚSICA', 'OBJETOS', 'REINICIAR'], cc ? ['SALTAR COMBATE'] : [], ['VOLVER AL CUADRO', 'SALIR AL MENÚ']);
+    else this.pauseItems = c.mode === 'cpu' ? ['CONTINUAR', 'MOVIMIENTOS', 'DIFICULTAD', 'MÚSICA', 'OBJETOS', 'REINICIAR', 'ELEGIR PERSONAJES', 'SALIR AL MENÚ'] : ['CONTINUAR', 'MOVIMIENTOS', 'MÚSICA', 'OBJETOS', 'REINICIAR', 'ELEGIR PERSONAJES', 'SALIR AL MENÚ'];
     this.moveList = false;
     playMusic(st.music);
   }
   endFight(w) {
+    if (this.cfg.tourney) { tourneyResult(w ? this.cfg.p2 : this.cfg.p1); this.post = { w, t: 0, sel: 0 }; return; } // js/tournament.js
     if (this.cfg.mode === 'cpu' && w !== 0) playMusic('gameover');
     this.post = { w, t: 0, sel: 0 };
   }
@@ -193,6 +198,8 @@ class VersusScene {
     if (item === 'CONTINUAR') this.paused = false;
     else if (item === 'MOVIMIENTOS') this.moveList = true;
     else if (item === 'REINICIAR' || item === 'REVANCHA') { this.paused = false; goFade(() => new VersusScene(this.cfg)); }
+    else if (item === 'SALTAR COMBATE') { this.paused = false; tourneyResult(rnd(0, 1) < .5 ? this.cfg.p1 : this.cfg.p2); goFade(() => new TourneyScene()); }
+    else if (item === 'VOLVER AL CUADRO' || item === 'CONTINUAR TORNEO') { this.paused = false; goFade(() => new TourneyScene()); }
     else if (item === 'ELEGIR PERSONAJES') { this.paused = false; goFade(() => new SelectScene(this.cfg.mode, this.cfg)); }
     else { this.paused = false; goFade(() => new TitleScene()); }
   }
@@ -207,7 +214,7 @@ class VersusScene {
       this.menuNav(this, 'pauseSel', items.length);
       if (Input.hit('pause') || Input.hit('back')) { this.paused = false; sfx('back'); return; }
       const it = items[this.pauseSel];
-      if (it === 'DIFICULTAD' || it === 'MÚSICA' || it === 'OBJETOS') { if (optionInput(it) && it === 'DIFICULTAD') this.fight.setAI(aiForChar(this.cfg.p2)); return; }
+      if (it === 'DIFICULTAD' || it === 'MÚSICA' || it === 'OBJETOS') { if (optionInput(it) && it === 'DIFICULTAD') this.fight.setAI(aiForChar(this.cfg.p2)); return; } // setAI also tunes player 1 in CPU vs CPU
       if (Input.ok()) this.act(items[this.pauseSel]);
       return;
     }
@@ -218,8 +225,11 @@ class VersusScene {
     if (this.post) {
       const P = this.post; P.t++;
       if (P.t > 60) {
-        this.menuNav(P, 'sel', 3);
-        if (Input.ok()) this.act(['REVANCHA', 'ELEGIR PERSONAJES', 'MENÚ PRINCIPAL'][P.sel]);
+        if (this.cfg.tourney) { if (Input.ok()) this.act('CONTINUAR TORNEO'); }
+        else {
+          this.menuNav(P, 'sel', 3);
+          if (Input.ok()) this.act(['REVANCHA', 'ELEGIR PERSONAJES', 'MENÚ PRINCIPAL'][P.sel]);
+        }
       }
     }
   }
@@ -231,8 +241,11 @@ class VersusScene {
     F.drawHUD(g);
     if (this.post && this.post.t > 60) {
       const w = this.post.w, cpu = this.cfg.mode === 'cpu';
+      if (this.cfg.tourney) { const wd = [F.p, F.e][w].def, fin = TOURNEY && TOURNEY.champ; drawMenu(g, '¡GANA ' + wd.name + '!', ['CONTINUAR TORNEO'], 0, 64, fin ? '¡CAMPEÓN DEL TORNEO!' : 'PASA A LA SIGUIENTE RONDA'); }
+      else {
       const title = cpu ? (w === 0 ? '¡HAS GANADO!' : 'HAS PERDIDO') : '¡GANA ' + F.tags[w] + '!';
       drawMenu(g, title, ['REVANCHA', 'ELEGIR PERSONAJES', 'MENÚ PRINCIPAL'], this.post.sel, 64, [F.p, F.e][w].def.name);
+      }
     }
     if (this.moveList) { drawMoveList(g, F); return; }
     if (this.paused) {

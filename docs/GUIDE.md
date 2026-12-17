@@ -33,6 +33,7 @@ A practical map for anyone who wants to change **AMPL FIGHT CLUB** by hand: wher
 | `js/supers.js` | the **super engine** (`SuperScene`, the `S.*` helpers) and the super bar speed; the scripts themselves are in `roster.js` |
 | `js/story.js` | screen switching (`go`, `goFade`), difficulty, **stage list (`STAGES`)**, **title menu**, **controls screen**. The old story mode is commented out at the bottom |
 | `js/versus.js` | **fighter list (`ROSTER`)**, CPU tuning, **character select**, the **fight screen**, pause and end-of-match menus |
+| `js/tournament.js` | **tournament mode**: `TOURNEY` state (saved in localStorage), bracket building with byes (`tourneyNew`), who sits on which side (`tourneyCfg`), setup / bracket / champion screens. Matches are `VersusScene` with `cfg.tourney`; CPU vs CPU is mode `'cpucpu'` (`Fight` option `ai1`) |
 | `js/main.js` | the main loop (60 ticks/s) |
 | `tools/` | the tools that turn the AI drawings into sprites (`build_sprites.py`) and stage backgrounds (`build_stages.py`) |
 | `images/sprites/<name>/` | the AI sprite sheets (A–F) for each fighter |
@@ -323,6 +324,7 @@ The stages are four real places (still the old group's, until the new photos arr
 | Controls | `ControlsScene` | `js/story.js` |
 | Character + stage select | `SelectScene` | `js/versus.js` |
 | Fight (pause and post-match menus included) | `VersusScene` | `js/versus.js` |
+| Tournament: who plays / bracket + champion | `TourneySetupScene` / `TourneyScene` | `js/tournament.js` |
 
 - **Main menu options:** `this.items` in `TitleScene.init`, and the `if (it === '...')` lines in `TitleScene.update`.
   - Options changed with ← → (like DIFICULTAD or MÚSICA) use `drawOption` and `optionInput` (`js/story.js`).

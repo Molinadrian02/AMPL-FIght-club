@@ -275,7 +275,8 @@ class TitleScene {
   init() {
     // this.items = ['HISTORIA', 'PELEA RÁPIDA', 'DIFICULTAD', 'CONTROLES']; // [STORY]
     // this.items = ['1 JUGADOR VS CPU', '2 JUGADORES', 'DIFICULTAD', 'MÚSICA', 'OBJETOS', 'CONTROLES']; // before CONFIGURAR MANDO
-    this.t = 0; this.sel = 0; this.items = ['1 JUGADOR VS CPU', '2 JUGADORES', 'DIFICULTAD', 'MÚSICA', 'OBJETOS', 'CONTROLES', 'CONFIGURAR MANDO'];
+    // this.items = ['1 JUGADOR VS CPU', '2 JUGADORES', 'DIFICULTAD', 'MÚSICA', 'OBJETOS', 'CONTROLES', 'CONFIGURAR MANDO']; // [BEFORE TORNEO]
+    this.t = 0; this.sel = 0; this.items = ['1 JUGADOR VS CPU', '2 JUGADORES', 'TORNEO', 'DIFICULTAD', 'MÚSICA', 'OBJETOS', 'CONTROLES', 'CONFIGURAR MANDO'];
     // this.stage = TITLE_STAGE || (TITLE_STAGE = buildStage({ theme: 'joaquin', tod: 'night', seed: 777, arena: 600, crowd: 10 })); // [OLD STAGES]
     // its own copy of Bene's garden at dusk, with Mario and Peño in front and the others watching
     this.stage = TITLE_STAGE || (TITLE_STAGE = buildPhotoStage(STAGES.find(s => s.art === 'parcela_bene_2') || STAGES[0], { center: 620 }));
@@ -297,6 +298,7 @@ class TitleScene {
       // if (this.sel === 1) goFade(() => new QuickScene());   // [STORY]
       if (it === '1 JUGADOR VS CPU') goFade(() => new SelectScene('cpu'));
       if (it === '2 JUGADORES') goFade(() => new SelectScene('2p'));
+      if (it === 'TORNEO') goFade(() => new TourneySetupScene()); // js/tournament.js
       if (it === 'CONTROLES') goFade(() => new ControlsScene());
       if (it === 'CONFIGURAR MANDO') goFade(() => new PadConfigScene());
     }
@@ -314,11 +316,13 @@ class TitleScene {
     // textGrad(g, 'CLUB FIGHT', W / 2, 64 + bob, 24, ['#ffffff', '#ffb0b8', '#ff4a5a', '#b01830']);
     textGrad(g, 'AMPL', W / 2, 18 + bob, 16, ['#fff8d0', '#ffd860', '#ffa030', '#ff6020', '#d02818']);
     textGrad(g, 'FIGHT CLUB', W / 2, 40 + bob, 32, ['#ffffff', '#ffb0b8', '#ff4a5a', '#b01830']);
-    text(g, '1 VS 1  ·  CPU O 2 JUGADORES', W / 2, 90, { align: 'center', color: '#c8c0e0', outline: OUTL });
+    // text(g, '1 VS 1  ·  CPU O 2 JUGADORES', W / 2, 90, { align: 'center', color: '#c8c0e0', outline: OUTL }); // [BEFORE TORNEO]
+    text(g, '1 VS 1  ·  CPU, 2 JUGADORES O TORNEO', W / 2, 88, { align: 'center', color: '#c8c0e0', outline: OUTL });
     drawFlag(g, 'es', W / 2 - 86, 22 + bob, 12, 8, this.t, 1); drawFlag(g, 'cat', W / 2 + 74, 22 + bob, 12, 8, this.t, 1);
     if (!this.started) { if ((this.t >> 5) % 2 === 0) text(g, 'PULSA ENTER', W / 2, 128, { align: 'center', color: '#fff', outline: OUTL, thick: 1 }); }
     else this.items.forEach((it, i) => {
-      const y = 112 + i * 14, s = i === this.sel;
+      // const y = 112 + i * 14, s = i === this.sel; // [BEFORE TORNEO] 7 options
+      const y = 104 + i * 14, s = i === this.sel;
       if (s) { g.fillStyle = 'rgba(255,216,74,.18)'; g.fillRect(W / 2 - 100, y - 3, 200, 13); }
       if (it === 'DIFICULTAD') { drawDiffOption(g, y, s); return; }
       if (it === 'MÚSICA') { drawMusicOption(g, y, s); return; }

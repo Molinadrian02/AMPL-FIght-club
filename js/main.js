@@ -28,7 +28,7 @@ function frame(now) {
   render();
   requestAnimationFrame(frame);
 }
-// dev shortcuts: #cpu  #2p  #fight=0..3  #fight2p=0..3 (stage index; 4 or more = random)
+// dev shortcuts: #torneo  #cpu  #2p  #fight=0..3  #fight2p=0..3 (stage index; 4 or more = random)
 const HASH = location.hash.slice(1);
 go(new BootScene());
 if (HASH) {
@@ -47,6 +47,7 @@ if (HASH) {
     // else if (k === 'quick') go(new QuickScene());
     if (k === 'cpu' || k === '2p') go(new SelectScene(k));
     else if (k === 'fight') go(new VersusScene({ mode: 'cpu', p1: 'mario', p2: 'borja', stage: +v || 0 }));
+    else if (k === 'torneo') go(new TourneySetupScene());
     else if (k === 'fight2p') go(new VersusScene({ mode: '2p', p1: 'mario', p2: 'borja', stage: +v || 0 }));
     else orig();
   };
