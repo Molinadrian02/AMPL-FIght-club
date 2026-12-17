@@ -203,7 +203,7 @@ The engine is in `js/supers.js`; each fighter's super script is in `js/roster.js
   | Helper | What it does |
   |---|---|
   | `S.set(fighter, { pose: 'super_1\|idle_1' })` | shows a pose (`super_1` if it exists, otherwise `idle_1`) |
-  | `S.prop({ kind: 'bmw', x, ... })` | adds an object: the SUV, the sphinx, the duck… (`prop_<kind>` from sheet F, or `PROP_DRAW[kind]`) |
+  | `S.prop({ kind: 'bmw', x, ... })` | adds an object: the SUV, the duck, the cake… (`prop_<kind>` from sheet F, or `PROP_DRAW[kind]`) |
   | `S.wait(n)` / `S.until(fn)` | waits n ticks / until something happens |
   | `S.spread(dist)` | makes the two fighters step apart |
   | `S.say(x, y, 'TEXT')` | text that pops up |

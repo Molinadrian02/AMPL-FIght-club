@@ -264,7 +264,28 @@ addSuper('beatriz', '¡PLANTA CARNÍVORA!', function* (S, a, v, d) {
   pipe.dead = true; a.ov = null;
 });
 // Arsany: the Sphinx rises out of the ground and runs the opponent over
-addSuper('arsany', '¡ESFINGE!', (S, a, v, d) => superRunOver(S, a, v, d, { kind: 'sphinx', say: '¡DESDE EGIPTO!', rise: true, speed: 7, reach: 40, col: '#f0c060' }));
+// [OLD SUPER: ESFINGE] until 2026-12-17 (sheet in images/sprites/arsany/old/sheet_F_sphinx.png):
+// addSuper('arsany', '¡ESFINGE!', (S, a, v, d) => superRunOver(S, a, v, d, { kind: 'sphinx', say: '¡DESDE EGIPTO!', rise: true, speed: 7, reach: 40, col: '#f0c060' }));
+// Arsany: turns into a winged pharaoh, takes off and dives onto the opponent (sheet F: super_1 concentrating,
+// super_2 pharaoh with wings spread, super_3 diving, super_4 landed with crook and flail)
+addSuper('arsany', '¡FARAÓN!', function* (S, a, v, d) {
+  S.set(a, { pose: 'super_1|victory_2', jitter: 1 }); S.say(a.x, -100, '¡PODER DE RA!', '#f0c060');
+  for (let i = 0; i < 36; i++) { if (i % 9 === 0) { sfx('hitL'); shake(2, 4); } yield; }
+  flash(5, '#ffe080'); S.poof(a.x, -44); sfx('shock');
+  S.set(a, { pose: 'super_2|victory_1', fbTint: ['#f0c060', .35] }); S.say(a.x, -118, '¡EL FARAÓN!', '#f0c060');
+  for (let i = 0; i < 44; i++) { a.ov.dy = -Math.abs(Math.sin(i * .2)) * 3; yield; }
+  sfx('jump'); // take off
+  for (let i = 1; i <= 18; i++) { a.ov.dy = -80 * easeOut(i / 18); if (i % 3 === 0) S.F.dust(a.x, 2); yield; }
+  yield* S.wait(10);
+  const [lo, hi] = S.bounds(), x1 = clamp(v.x - d * 22, lo, hi), dx = x1 - a.x;
+  S.set(a, { pose: 'super_3|jump_kick', fbTint: ['#f0c060', .35], dy: -80 }); sfx('dash'); // the dive
+  for (let i = 1; i <= 16; i++) { const k = easeIn(i / 16); a.ov.dx = dx * k; a.ov.dy = -80 + 56 * k; if (i % 2 === 0) S.emit('speed', a.x + a.ov.dx - d * 40, a.ov.dy + rnd(-30, -6), -d * 6, 0, 8); yield; }
+  S.boom(v.x, -34, true); flash(4, '#ffe080'); shake(12, 24);
+  S.finish(d * 9, -9.5);
+  a.x = x1; S.set(a, { pose: 'super_4|victory_2', fbTint: ['#f0c060', .35] }); S.F.dust(a.x, 10); sfx('fall');
+  yield* S.wait(24);
+  S.poof(a.x, -44); a.ov = null; // back to normal
+});
 // Mido: grows giant and stomps
 addSuper('mido', '¡PISOTÓN GIGANTE!', function* (S, a, v, d) {
   const big = 2.6; S.set(a, { pose: 'super_1|victory_2', fbTint: ['#ff5030', .15] });

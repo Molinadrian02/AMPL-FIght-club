@@ -96,7 +96,8 @@ const SPRITE_CONFIG = {
       { src: 'images/sprites/arsany/sheet_D.png', match: ['special_3', 'idle_1'], poses: ['crouch_hit', 'knockdown_1', 'knockdown_2', 'getup_1', 'getup_2', 'victory_2', 'special_1', 'special_2', 'special_3'] },
       { src: 'images/sprites/arsany/sheet_E.png', match: ['stance', 'idle_1'], poses: ['face_front', 'block', 'hit', 'skip', 'victory_1', 'stance'] },
       // super (docs/roster2-prompts.md, sheet F); skipped until the file exists
-      { src: 'images/sprites/arsany/sheet_F.png', props: true, palette: 'F', matchBy: 'headTop', match: ['super_1', 'idle_1'], poses: ['super_1', 'prop_sphinx'] }],
+      // [OLD SUPER: ESFINGE] { src: 'images/sprites/arsany/old/sheet_F_sphinx.png', props: true, palette: 'F', matchBy: 'headTop', match: ['super_1', 'idle_1'], poses: ['super_1', 'prop_sphinx'] }],
+      { src: 'images/sprites/arsany/sheet_F.png', props: true, palette: 'F', matchBy: 'headTop', match: ['super_1', 'idle_1'], poses: ['super_1', 'super_2', 'super_3', 'super_4'] }],
     portraits: FACES,
     alias: { ko: 'knockdown_2' }, // his sheet E K.O. is cut off by the image edge
   },
