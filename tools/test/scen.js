@@ -9,6 +9,13 @@
     render(); await post('title', { png: cv.toDataURL() });
     go(new SelectScene('cpu')); for (let i = 0; i < 30; i++) tick(); render(); await post('select', { png: cv.toDataURL() });
     const mode = decodeURIComponent(location.hash.slice(1));
+    if (mode.startsWith('poses=')) { // every frame of one fighter, wrapped in rows, at the same scale (checks a whole redesign)
+      const id = mode.split('=')[1], names = Object.keys(SPRITES[id].meta.frames), c = document.createElement('canvas'); c.width = 1600; c.height = 240 * Math.ceil(names.length / 9); const g = c.getContext('2d');
+      g.fillStyle = '#5a6a7a'; g.fillRect(0, 0, c.width, c.height); g.font = '11px sans-serif';
+      names.forEach((n, i) => { const s = spriteFrame(CH[id], n), k = 2 / (s.hd || 1), x = 10 + (i % 9) * 176, base = 240 * Math.floor(i / 9) + 225;
+        g.drawImage(s.c, x, base - s.c.height * k, s.c.width * k, s.c.height * k); g.fillStyle = '#fff'; g.fillText(n, x, base - 206); });
+      await post('poses', { png: c.toDataURL() });
+    }
     if (mode.startsWith('atlas')) { // idle_1 next to every super_* / prop_* frame, at the same scale
       const ids = mode.split('=')[1].split(','), c = document.createElement('canvas'); c.width = 1600; c.height = 240 * ids.length; const g = c.getContext('2d');
       g.fillStyle = '#5a6a7a'; g.fillRect(0, 0, c.width, c.height); g.font = '12px sans-serif';

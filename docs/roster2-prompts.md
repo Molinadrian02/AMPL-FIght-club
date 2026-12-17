@@ -84,8 +84,9 @@ SPECIAL MOVE (summons a little helper, NOT drawn): special_1: snaps his fingers 
 ```
 
 ### Max
+<!-- [OLD DESIGN] until 2026-12-17: red F1 team jacket, beige chinos, brown shoes, hair combed up (sheets in images/sprites/max/old/) -->
 ```
-CHARACTER DETAILS: Max. Short brown hair combed up, short brown beard, very big smile, sturdy build. Red Formula 1 style team jacket with black side panels and white stripes on the sleeves (no logos), beige chinos, brown shoes.
+CHARACTER DETAILS: Max. Very short dark brown hair, receding at the temples, short full dark brown beard, thin round silver-rimmed glasses, sturdy build. Dark navy T-shirt with a small white and red graphic print on the chest (no readable text), light blue jeans, dark navy trainers, black wristwatch on the left wrist.
 SPECIAL MOVE (tennis smash, the ball is NOT drawn): special_1: holds a tennis racket, free hand raised as if tossing a ball. special_2: racket pulled far back behind the head. special_3: racket swung hard forward and down, arm fully extended (serve).
 ```
 

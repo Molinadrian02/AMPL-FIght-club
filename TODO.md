@@ -2,6 +2,8 @@
 
 Estado a 17/12/2026. El juego ya funciona con los 14 luchadores: tienen todas sus poses (hojas A–F), un especial y un especial 2 cada uno, y un súper. Las 14 partidas de prueba (CPU contra CPU, a 3 rondas) terminan bien y no hay errores. Lo que falta, de más a menos importante:
 
+✅ **Max rediseñado** (17/12/2026): gafas redondas, barba, camiseta azul marino, vaqueros y zapatillas. Sus 6 hojas A–F se rehicieron con ChatGPT a partir de `images/Fotos nuevas/Sprites/Max_sprite.png`. El diseño anterior (chaqueta de F1) está guardado en `images/sprites/max/old/`.
+
 ## 1. Súper
 
 ✅ Hechas las 14 hojas F (16/12/2026): cada súper usa sus poses dibujadas por ChatGPT y sus objetos grandes (contenedor, silla, esfinge, perro robot, todoterreno, pato gigante, tarta). Siguen en código, porque ChatGPT no los dibuja: la planta carnívora (Beatriz), Freddy (Alejandro), R2-D2 (Arturo), y los efectos (monedas, rayos, cables).
